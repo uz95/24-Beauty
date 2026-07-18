@@ -1,0 +1,32 @@
+export const emirates = [
+  "Dubai",
+  "Abu Dhabi",
+  "Sharjah",
+  "Ajman",
+  "Ras Al Khaimah",
+  "Fujairah",
+  "Umm Al Quwain",
+  "Al Ain",
+];
+
+export const dubaiAreas = [
+  "Dubai Marina",
+  "Palm Jumeirah",
+  "Downtown Dubai",
+  "Business Bay",
+  "Jumeirah",
+  "JBR",
+  "Dubai Hills",
+  "Arabian Ranches",
+  "Mirdif",
+  "Al Barsha",
+  "Emirates Hills",
+  "DIFC",
+  "City Walk",
+  "Bluewaters Island",
+  "Dubai Sports City",
+  "Motor City",
+  "Deira",
+  "Bur Dubai",
+  "Al Furjan",
+];

@@ -1,0 +1,9 @@
+⚠ Port 3000 is in use by process 8948, using available port 3001 instead.
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3000
+- PID:          8948
+- Dir:          D:\24Beaty new
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 8948 /F to stop it.
