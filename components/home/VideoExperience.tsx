@@ -19,7 +19,7 @@ const features = [
   {
     icon: Clock3,
     title: "Any hour, any emirate",
-    text: "Genuinely 24/7 — including late-night and pre-dawn events.",
+    text: "Open all night — late bookings before flights, weddings and events are normal for us.",
   },
 ];
 
@@ -76,8 +76,8 @@ export function VideoExperience() {
             <em className="italic text-[#9DB8FF]">without leaving home.</em>
           </h2>
           <p className="mt-5 max-w-md text-sm font-light leading-7 text-white/75">
-            Watch how a HomeSalon24 appointment works: a licensed professional arrives with everything
-            needed, sets up in minutes, and delivers a five-star treatment wherever you are.
+            This is what an appointment actually looks like. Your stylist arrives with everything
+            needed, sets up in minutes, and you get salon results without stepping outside.
           </p>
           <div className="mt-7 grid gap-4">
             {features.map(({ icon: Icon, title, text }) => (

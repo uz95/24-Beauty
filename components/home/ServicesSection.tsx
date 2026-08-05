@@ -9,8 +9,12 @@ export function ServicesSection() {
   return (
     <section className="section-y bg-white">
       <div className="container">
-        <SectionHeading eyebrow="Our Services" title="Professional Beauty At Your Doorstep" />
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <SectionHeading
+          eyebrow="Our Services"
+          title="What would you like done today?"
+          description="Pick a treatment and we bring the full salon setup to you — kit, products and all. Prices are shown upfront, so there are no surprises when we arrive."
+        />
+        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
           {homeServices.map((service, index) => (
             <Reveal key={service.id} delay={index * 0.03}>
               <ServiceCard service={service} compact />

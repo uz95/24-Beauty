@@ -10,7 +10,12 @@ export function PackagesSection() {
   return (
     <section className="section-y border-y border-brand-border bg-brand-soft">
       <div className="container">
-        <SectionHeading eyebrow="Curated Packages" title="Signature experiences" align="center" />
+        <SectionHeading
+          eyebrow="Packages"
+          title="For regulars, brides and busy weeks"
+          description="If you book often or have a big day coming up, these bundles usually work out better than booking one-off."
+          align="center"
+        />
         <div className="mt-10 grid items-stretch gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
           <div className="grid gap-5 sm:grid-cols-2">
             {packages.map((item, index) => (

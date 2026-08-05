@@ -108,7 +108,7 @@ export function ResultsGallery() {
         <SectionHeading
           eyebrow="Real Results"
           title="Straight from our appointments"
-          description="Real clips from HomeSalon24 clients — tap any video for sound."
+          description="A few recent looks from our chair, filmed by the team. Tap any clip for sound."
           align="center"
         />
         <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">

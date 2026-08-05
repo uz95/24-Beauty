@@ -24,8 +24,8 @@ export function FinalCTA() {
             Leaving Home
           </h2>
           <p className="mt-4 max-w-lg text-base font-light leading-7 text-white/75">
-            Book now, secure your slot with a small deposit, and experience premium beauty services
-            wherever you are in the UAE.
+            Pick a time, pay a small deposit, and we&apos;ll be at your door — home, hotel, office
+            or villa, anywhere in the UAE.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { GalleryMosaic } from "@/components/home/GalleryMosaic";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorksTimeline } from "@/components/home/HowItWorksTimeline";
 import { Marquee } from "@/components/home/Marquee";
@@ -52,6 +53,7 @@ export default function HomePage() {
       <StatsStrip />
       <VideoExperience />
       <ResultsGallery />
+      <GalleryMosaic />
       <Marquee items={bookingMarquee} reverse dark />
       <HowItWorksTimeline />
       <PackagesSection />

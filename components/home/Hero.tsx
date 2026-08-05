@@ -77,8 +77,8 @@ export function Hero() {
               <em className="text-shimmer not-italic">at your door.</em>
             </h1>
             <p className="anim-fadeup anim-delay-2 mt-6 max-w-xl text-base font-light leading-8 text-white/80 md:text-lg">
-              Licensed female hair, makeup, nail, lash and spa professionals — at your home, hotel
-              or villa. Any hour, any emirate.
+              Hair, makeup, nails, lashes, massage and spa, done properly at your place. Our
+              licensed female professionals cover all seven emirates, whatever the hour.
             </p>
             <div className="anim-fadeup anim-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
               <Link

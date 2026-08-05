@@ -6,19 +6,19 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const steps = [
   {
     icon: CalendarCheck,
-    title: "Choose your service",
-    text: "Pick a treatment, your area and a time that suits you — we're available around the clock, every day.",
+    title: "Tell us what and when",
+    text: "Choose your treatment, your area and a time that works. Late night before an event? That's fine, we work around the clock.",
   },
   {
     icon: CreditCard,
-    title: "Reserve with a deposit",
-    text: "Confirm your slot with a small AED 100 deposit — paid securely online. The rest is settled after your service.",
+    title: "Lock in your slot",
+    text: "A small AED 100 deposit reserves your appointment. It comes straight off your final bill, and cancelling up to 4 hours before costs nothing.",
     badges: ["VISA", "Mastercard", " Pay", "Ziina"],
   },
   {
     icon: HomeIcon,
-    title: "Relax — we come to you",
-    text: "A licensed professional arrives with a full sanitised kit at your home, hotel, office or villa.",
+    title: "We handle the rest",
+    text: "Your stylist arrives with a fresh, sanitised kit and salon products. You don't need to prepare a thing.",
   },
 ];
 
@@ -52,7 +52,7 @@ export function HowItWorksTimeline({ expanded = false }: { expanded?: boolean })
   return (
     <section className="section-y bg-white">
       <div className="container">
-        <SectionHeading eyebrow="How It Works" title="Booked in three simple steps" align="center" />
+        <SectionHeading eyebrow="How It Works" title="Booking takes about a minute" align="center" />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, text, badges }, index) => (
             <Reveal key={title} delay={index * 0.08}>
