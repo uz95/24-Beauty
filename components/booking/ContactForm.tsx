@@ -43,7 +43,7 @@ export function ContactForm() {
     }
     setError("");
     const text = [
-      "Hello 24Beauty, I would like to make a booking enquiry.",
+      "Hello HomeSalon24, I would like to make a booking enquiry.",
       `Name: ${form.name}`,
       `Phone: ${form.phone}`,
       `Location: ${form.location}`,

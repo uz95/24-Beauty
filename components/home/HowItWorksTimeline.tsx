@@ -1,44 +1,85 @@
-import { steps } from "@/data/how-it-works";
+import { CalendarCheck, CreditCard, HomeIcon } from "lucide-react";
+import { steps as detailedSteps } from "@/data/how-it-works";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
+const steps = [
+  {
+    icon: CalendarCheck,
+    title: "Choose your service",
+    text: "Pick a treatment, your area and a time that suits you — we're available around the clock, every day.",
+  },
+  {
+    icon: CreditCard,
+    title: "Reserve with a deposit",
+    text: "Confirm your slot with a small AED 100 deposit — paid securely online. The rest is settled after your service.",
+    badges: ["VISA", "Mastercard", " Pay", "Ziina"],
+  },
+  {
+    icon: HomeIcon,
+    title: "Relax — we come to you",
+    text: "A licensed professional arrives with a full sanitised kit at your home, hotel, office or villa.",
+  },
+];
+
 export function HowItWorksTimeline({ expanded = false }: { expanded?: boolean }) {
+  if (expanded) {
+    return (
+      <section className="section-y bg-white">
+        <div className="container">
+          <SectionHeading eyebrow="How It Works" title="Every step of your appointment" align="center" />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {detailedSteps.map(({ icon: Icon, title, description }, index) => (
+              <Reveal key={title} delay={index * 0.05}>
+                <div className="h-full rounded-card border border-brand-border bg-white p-6 text-center shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-card">
+                  <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D6E2FF] bg-brand-soft text-brand-blue">
+                    <Icon size={20} aria-hidden />
+                  </span>
+                  <p className="heading-serif mt-3 text-lg font-semibold text-brand-text">
+                    <span className="mr-1.5 text-brand-gold">{index + 1}.</span>
+                    {title}
+                  </p>
+                  <p className="mt-2 text-sm font-light leading-6 text-brand-muted">{description}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="section-y bg-white">
       <div className="container">
-        <SectionHeading
-          eyebrow="How It Works"
-          title={expanded ? "A clear, concierge-style home beauty process" : "Beauty in 7 Simple Steps"}
-          description={
-            expanded
-              ? "From WhatsApp booking to expert matching and appointment support, every step is designed for convenience and clarity."
-              : undefined
-          }
-        />
-        <div className="relative mt-12">
-          <div className="absolute left-6 top-0 h-full w-px bg-brand-border md:left-0 md:top-10 md:h-px md:w-full" />
-          <div className="relative grid gap-7 md:grid-cols-7 md:gap-4">
-            {steps.map((step, index) => {
-              const Icon = step.icon;
-              const comingSoon = step.description.toLowerCase().includes("coming soon");
-              return (
-                <article key={step.title} className="relative flex gap-4 md:block md:text-center">
-                  <div className="relative z-10 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-brand-border bg-white text-brand-blue shadow-soft md:mx-auto">
-                    <Icon size={21} aria-hidden />
-                  </div>
-                  <div className="pt-1 md:pt-5">
-                    <p className="text-sm font-black text-brand-blue">{String(index + 1).padStart(2, "0")}</p>
-                    <h3 className="mt-1 font-bold text-brand-text">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-brand-muted">{step.description.replace(" Coming soon.", "")}</p>
-                    {comingSoon ? (
-                      <span className="mt-2 inline-flex rounded-pill bg-brand-soft px-3 py-1 text-xs font-bold text-brand-blue">
-                        Coming soon
+        <SectionHeading eyebrow="How It Works" title="Booked in three simple steps" align="center" />
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {steps.map(({ icon: Icon, title, text, badges }, index) => (
+            <Reveal key={title} delay={index * 0.08}>
+              <div className="h-full rounded-card border border-brand-border bg-white p-8 text-center shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-card">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#D6E2FF] bg-brand-soft text-brand-blue">
+                  <Icon size={22} aria-hidden />
+                </span>
+                <p className="heading-serif mt-4 text-xl font-semibold text-brand-text">
+                  <span className="mr-2 text-brand-gold">{index + 1}.</span>
+                  {title}
+                </p>
+                <p className="mt-2.5 text-sm font-light leading-6 text-brand-muted">{text}</p>
+                {badges ? (
+                  <div className="mt-4 flex flex-wrap justify-center gap-2">
+                    {badges.map((badge) => (
+                      <span
+                        key={badge}
+                        className="rounded-md border border-brand-border bg-brand-soft px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#44507A]"
+                      >
+                        {badge}
                       </span>
-                    ) : null}
+                    ))}
                   </div>
-                </article>
-              );
-            })}
-          </div>
+                ) : null}
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

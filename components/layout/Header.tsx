@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { navigation } from "@/data/navigation";
-import { bookingMessages, createWhatsAppLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const transparentRoute = pathname === "/";
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
@@ -25,7 +28,7 @@ export function Header() {
     };
   }, [open]);
 
-  const headerSolid = scrolled || open;
+  const headerSolid = scrolled || open || !transparentRoute;
 
   return (
     <header
@@ -37,14 +40,14 @@ export function Header() {
       )}
     >
       <div className="container flex h-[var(--header-height)] items-center justify-between gap-4">
-        <Link href="/" className="group inline-flex flex-col leading-none" aria-label="24Beauty home">
+        <Link href="/" className="group inline-flex flex-col leading-none" aria-label="HomeSalon24 home">
           <span
             className={cn(
               "heading-serif text-2xl font-semibold tracking-wide",
               headerSolid ? "text-brand-text" : "text-white",
             )}
           >
-            24BEAUTY
+            HOME<span className="text-brand-blue">SALON</span>24
           </span>
           <span
             className={cn(
@@ -62,7 +65,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                "text-sm font-semibold transition",
+                "relative pb-1 text-sm font-semibold transition after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-brand-blue after:transition-all hover:after:w-full",
                 headerSolid ? "text-brand-text hover:text-brand-blue" : "text-white/90 hover:text-white",
               )}
             >
@@ -84,14 +87,12 @@ export function Header() {
             <Phone size={16} aria-hidden />
             {WHATSAPP_DISPLAY}
           </a>
-          <a
-            href={createWhatsAppLink(bookingMessages.general)}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-11 items-center rounded-pill bg-brand-blue px-5 text-sm font-bold text-white shadow-glow transition hover:bg-brand-dark"
+          <Link
+            href="/book"
+            className="btn-shimmer inline-flex min-h-11 items-center rounded-pill bg-gradient-to-r from-brand-dark to-brand-blue px-5 text-sm font-bold text-white shadow-glow transition hover:-translate-y-0.5"
           >
             Book Now
-          </a>
+          </Link>
         </div>
 
         <button
@@ -130,14 +131,13 @@ export function Header() {
               <Phone size={17} aria-hidden />
               {WHATSAPP_DISPLAY}
             </a>
-            <a
-              href={createWhatsAppLink(bookingMessages.general)}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-12 items-center justify-center rounded-pill bg-brand-blue text-sm font-bold text-white shadow-glow"
+            <Link
+              href="/book"
+              onClick={() => setOpen(false)}
+              className="btn-shimmer inline-flex min-h-12 items-center justify-center rounded-pill bg-gradient-to-r from-brand-dark to-brand-blue text-sm font-bold text-white shadow-glow"
             >
               Book Now
-            </a>
+            </Link>
           </div>
         </div>
       ) : null}

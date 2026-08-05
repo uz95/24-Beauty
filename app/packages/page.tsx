@@ -15,7 +15,7 @@ const packageFaqs = [
   {
     question: "How do I choose the right package?",
     answer:
-      "Send your preferred services, location and schedule on WhatsApp. The 24Beauty booking team will recommend the most suitable package.",
+      "Send your preferred services, location and schedule on WhatsApp. The HomeSalon24 booking team will recommend the most suitable package.",
   },
   {
     question: "Are package prices final?",
@@ -35,9 +35,9 @@ const packageFaqs = [
 ];
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Beauty Packages UAE | Bridal, VIP and Monthly Membership | 24Beauty",
+  title: "Beauty Packages UAE | Bridal, VIP and Monthly Membership | HomeSalon24",
   description:
-    "Compare 24Beauty home beauty packages, including monthly membership, bridal, VIP and Gold packages with WhatsApp booking across the UAE.",
+    "Compare HomeSalon24 home beauty packages, including monthly membership, bridal, VIP and Gold packages with WhatsApp booking across the UAE.",
   path: "/packages",
 });
 

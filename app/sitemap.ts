@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/metadata";
 
 const routes = [
   "/",
+  "/book",
   "/services",
   "/packages",
   "/how-it-works",

@@ -75,7 +75,7 @@ export default function LadiesSalonNearMePage() {
       <PageHero
         eyebrow="Home Salon UAE"
         title="Ladies Salon Near Me in UAE | Trusted Home Beauty Services"
-        description="Looking for a ladies salon near you in the UAE? 24Beauty brings professional beauty experts directly to your home, hotel, office or villa."
+        description="Looking for a ladies salon near you in the UAE? HomeSalon24 brings professional beauty experts directly to your home, hotel, office or villa."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Ladies Salon Near Me UAE" },
@@ -124,7 +124,7 @@ export default function LadiesSalonNearMePage() {
 
       <section className="section-y bg-white">
         <div className="container">
-          <SectionHeading eyebrow="Why Choose 24Beauty?" title="Beauty that fits your schedule" />
+          <SectionHeading eyebrow="Why Choose HomeSalon24?" title="Beauty that fits your schedule" />
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {benefits.map((benefit) => (
               <div key={benefit} className="rounded-card border border-brand-border bg-white p-5 shadow-soft">

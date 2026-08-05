@@ -8,9 +8,9 @@ import { createPageMetadata, siteConfig } from "@/lib/metadata";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Home Beauty Services in UAE | Facials, Waxing, Hair, Nails | 24Beauty",
+  title: "Home Beauty Services in UAE | Facials, Waxing, Hair, Nails | HomeSalon24",
   description:
-    "Explore 24Beauty home salon services across the UAE, including facial at home Dubai, home waxing Dubai, threading, hair styling, makeup, nails, lashes, massage, spa and bridal beauty.",
+    "Explore HomeSalon24 home salon services across the UAE, including facial at home Dubai, home waxing Dubai, threading, hair styling, makeup, nails, lashes, massage, spa and bridal beauty.",
   path: "/services",
 });
 

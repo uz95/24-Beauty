@@ -5,9 +5,9 @@ import { createPageMetadata, siteConfig } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Terms and Conditions | 24Beauty",
+  title: "Terms and Conditions | HomeSalon24",
   description:
-    "Read the 24Beauty terms and conditions for home beauty service booking, availability, pricing, cancellation and customer responsibilities.",
+    "Read the HomeSalon24 terms and conditions for home beauty service booking, availability, pricing, cancellation and customer responsibilities.",
   path: "/terms-and-conditions",
 });
 
@@ -35,11 +35,11 @@ export default function TermsPage() {
           {[
             {
               title: "Bookings",
-              text: "Appointments are requested through WhatsApp or phone. A booking is confirmed only when the 24Beauty team confirms service, location, timing and availability.",
+              text: "Appointments are requested through WhatsApp or phone. A booking is confirmed only when the HomeSalon24 team confirms service, location, timing and availability.",
             },
             {
               title: "Availability",
-              text: "24Beauty promotes 24/7 service access. Same-day, late-night and emergency appointments remain subject to expert availability and location access.",
+              text: "HomeSalon24 promotes 24/7 service access. Same-day, late-night and emergency appointments remain subject to expert availability and location access.",
             },
             {
               title: "Pricing",

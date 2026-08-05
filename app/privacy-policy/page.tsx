@@ -5,9 +5,9 @@ import { createPageMetadata, siteConfig } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Privacy Policy | 24Beauty",
+  title: "Privacy Policy | HomeSalon24",
   description:
-    "Read the 24Beauty privacy policy for home beauty service enquiries, WhatsApp booking, contact details and customer support.",
+    "Read the HomeSalon24 privacy policy for home beauty service enquiries, WhatsApp booking, contact details and customer support.",
   path: "/privacy-policy",
 });
 
@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
         compact
         eyebrow="Privacy"
         title="Privacy Policy"
-        description="This page explains how 24Beauty booking enquiries and customer information should be handled. Review with legal counsel before publishing."
+        description="This page explains how HomeSalon24 booking enquiries and customer information should be handled. Review with legal counsel before publishing."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Privacy Policy" },
@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
           {[
             {
               title: "Information we collect",
-              text: "When you contact 24Beauty, you may provide your name, phone number, location, selected service, preferred date and time, and appointment notes.",
+              text: "When you contact HomeSalon24, you may provide your name, phone number, location, selected service, preferred date and time, and appointment notes.",
             },
             {
               title: "How information is used",
@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
             },
             {
               title: "Contact",
-              text: "For privacy questions, contact 24Beauty through WhatsApp or by phone at +971 52 203 1830.",
+              text: "For privacy questions, contact HomeSalon24 through WhatsApp or by phone at +971 52 203 1830.",
             },
           ].map((section) => (
             <article key={section.title}>

@@ -13,6 +13,8 @@ const config: Config = {
         brand: {
           blue: "var(--color-primary-blue)",
           dark: "var(--color-dark-blue)",
+          navy: "var(--color-navy)",
+          navy2: "var(--color-navy-2)",
           soft: "var(--color-soft-blue)",
           text: "var(--color-main-text)",
           muted: "var(--color-secondary-text)",

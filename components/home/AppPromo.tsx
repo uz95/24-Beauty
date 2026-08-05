@@ -19,7 +19,7 @@ export function AppPromo() {
                 <div className="relative h-full overflow-hidden rounded-[23px] bg-white">
                   <Image
                     src="/images/hair-color.jpg"
-                    alt="24Beauty map app preview placeholder"
+                    alt="HomeSalon24 map app preview placeholder"
                     fill
                     sizes="150px"
                     className="object-cover opacity-70"
@@ -36,7 +36,7 @@ export function AppPromo() {
                 <div className="relative h-full overflow-hidden rounded-[21px]">
                   <Image
                     src="/images/service-makeup.jpg"
-                    alt="24Beauty expert profile app preview placeholder"
+                    alt="HomeSalon24 expert profile app preview placeholder"
                     fill
                     sizes="132px"
                     className="object-cover"
@@ -45,7 +45,7 @@ export function AppPromo() {
               </div>
             </div>
             <div>
-              <p className="text-sm font-bold text-brand-blue">24Beauty Map</p>
+              <p className="text-sm font-bold text-brand-blue">HomeSalon24 Map</p>
               <h2 className="heading-serif mt-3 text-4xl font-semibold leading-tight text-brand-text">
                 Real People. Real Time.
                 <br />

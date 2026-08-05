@@ -14,9 +14,9 @@ import { createPageMetadata, siteConfig } from "@/lib/metadata";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact 24Beauty | WhatsApp Home Beauty Booking UAE",
+  title: "Contact HomeSalon24 | WhatsApp Home Beauty Booking UAE",
   description:
-    "Contact 24Beauty by WhatsApp or phone to book home salon services across the UAE. Available 24/7 subject to expert availability.",
+    "Contact HomeSalon24 by WhatsApp or phone to book home salon services across the UAE. Available 24/7 subject to expert availability.",
   path: "/contact",
 });
 

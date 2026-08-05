@@ -19,7 +19,7 @@ const processCards = [
   },
   {
     title: "Expert verification",
-    text: "24Beauty presents its professionals as trained, verified and salon-grade service providers.",
+    text: "HomeSalon24 presents its professionals as trained, verified and salon-grade service providers.",
     icon: ShieldCheck,
   },
   {
@@ -40,9 +40,9 @@ const processCards = [
 ];
 
 export const metadata: Metadata = createPageMetadata({
-  title: "How 24Beauty Works | Book Home Beauty Services by WhatsApp",
+  title: "How HomeSalon24 Works | Book Home Beauty Services by WhatsApp",
   description:
-    "Learn how to book 24Beauty home salon services in the UAE, from WhatsApp booking and expert matching to hygiene standards, payments and customer support.",
+    "Learn how to book HomeSalon24 home salon services in the UAE, from WhatsApp booking and expert matching to hygiene standards, payments and customer support.",
   path: "/how-it-works",
 });
 
@@ -61,7 +61,7 @@ export default function HowItWorksPage() {
       <PageHero
         eyebrow="How It Works"
         title="Book premium beauty at home in a few simple steps"
-        description="24Beauty is designed around WhatsApp booking, flexible scheduling and professional home beauty services across the UAE."
+        description="HomeSalon24 is designed around WhatsApp booking, flexible scheduling and professional home beauty services across the UAE."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "How It Works" },

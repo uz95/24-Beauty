@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const siteConfig = {
-  name: "24Beauty",
-  legalName: "24Beauty Home Service Salon UAE",
-  url: "https://www.24beauty.ae",
+  name: "HomeSalon24",
+  legalName: "HomeSalon24 Home Service Salon UAE",
+  url: "https://homesalon24.ae",
   phone: "+971522031830",
   description:
     "24/7 home salon and beauty services across the UAE, including hair, makeup, nails, lashes, massage, facial, spa and bridal appointments.",

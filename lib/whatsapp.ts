@@ -8,17 +8,17 @@ export function createWhatsAppLink(message: string) {
 
 export const bookingMessages = {
   general:
-    "Hello 24Beauty, I would like to book a home beauty service.",
+    "Hello HomeSalon24, I would like to book a home beauty service.",
   service: (service: string) =>
-    `Hello 24Beauty, I would like to book the ${service} service. Please share the available times.`,
+    `Hello HomeSalon24, I would like to book the ${service} service. Please share the available times.`,
   package: (packageName: string) =>
-    `Hello 24Beauty, I am interested in the ${packageName}. Please send me the details.`,
+    `Hello HomeSalon24, I am interested in the ${packageName}. Please send me the details.`,
   location: (location: string) =>
-    `Hello 24Beauty, I would like to book a home beauty service in ${location}.`,
+    `Hello HomeSalon24, I would like to book a home beauty service in ${location}.`,
   bookingBar: (service: string, location: string, dateTime: string) =>
-    `Hello 24Beauty, I would like to book ${service} in ${location} on ${dateTime}. Please confirm availability.`,
+    `Hello HomeSalon24, I would like to book ${service} in ${location} on ${dateTime}. Please confirm availability.`,
   assistant:
-    "Hello 24Beauty, I need help choosing the right beauty service or package.",
+    "Hello HomeSalon24, I need help choosing the right beauty service or package.",
   seo:
-    "Hello 24Beauty, I found you while searching for a ladies salon near me. I would like to book a home beauty service. My location is [location], and I am interested in [service].",
+    "Hello HomeSalon24, I found you while searching for a ladies salon near me. I would like to book a home beauty service. My location is [location], and I am interested in [service].",
 };

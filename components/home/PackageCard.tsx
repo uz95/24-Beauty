@@ -1,7 +1,6 @@
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { packages } from "@/data/packages";
-import { bookingMessages } from "@/lib/whatsapp";
-import { WhatsAppButton } from "@/components/booking/WhatsAppButton";
 import { cn } from "@/lib/utils";
 
 export function PackageCard({ item }: { item: (typeof packages)[number] }) {
@@ -9,8 +8,8 @@ export function PackageCard({ item }: { item: (typeof packages)[number] }) {
   return (
     <article
       className={cn(
-        "flex h-full min-h-[420px] flex-col rounded-card border bg-white p-5 shadow-soft",
-        item.featured ? "border-brand-blue ring-4 ring-blue-50" : "border-brand-border",
+        "flex h-full min-h-[420px] flex-col rounded-card bg-white p-6 shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-card",
+        item.featured ? "fav-border" : "border border-brand-border",
       )}
     >
       <div className="flex items-start justify-between gap-3">
@@ -18,28 +17,36 @@ export function PackageCard({ item }: { item: (typeof packages)[number] }) {
           <Icon size={20} aria-hidden />
         </span>
         {item.featured ? (
-          <span className="rounded-pill bg-brand-blue px-3 py-1 text-xs font-bold text-white">
+          <span className="rounded-pill bg-gradient-to-r from-brand-dark to-brand-blue px-3 py-1 text-xs font-bold text-white shadow-glow">
             Most Popular
           </span>
         ) : null}
       </div>
-      <h3 className="mt-5 text-lg font-bold text-brand-text">{item.name}</h3>
-      <p className="mt-2 text-sm text-brand-muted">{item.description}</p>
-      <p className="mt-5 text-2xl font-black text-brand-text">{item.price}</p>
+      <h3 className="heading-serif mt-5 text-xl font-semibold text-brand-text">{item.name}</h3>
+      <p className="mt-2 text-sm font-light text-brand-muted">{item.description}</p>
+      <p className="heading-serif mt-5 text-2xl font-bold text-brand-text">{item.price}</p>
       <ul className="mt-5 grid flex-1 content-start gap-2 text-sm text-brand-muted">
         {item.benefits.slice(0, 3).map((benefit) => (
-          <li key={benefit} className="flex gap-2">
+          <li key={benefit} className="flex gap-2 font-light">
             <ArrowRight size={15} className="mt-1 shrink-0 text-brand-blue" aria-hidden />
             <span>{benefit}</span>
           </li>
         ))}
       </ul>
-      <WhatsAppButton
-        message={bookingMessages.package(item.name)}
-        className="mt-6 w-full"
+      <Link
+        href={`/book?package=${encodeURIComponent(item.name)}`}
+        className={cn(
+          "mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-pill text-sm font-bold transition",
+          item.featured
+            ? "btn-shimmer bg-gradient-to-r from-brand-dark to-brand-blue text-white shadow-glow hover:-translate-y-0.5"
+            : "border border-brand-border bg-white text-brand-text hover:border-brand-blue hover:text-brand-blue",
+        )}
       >
-        Book Package
-      </WhatsAppButton>
+        Reserve this package
+      </Link>
+      <p className="mt-3 text-center text-[11px] text-brand-muted">
+        AED 100 deposit today · balance after service
+      </p>
     </article>
   );
 }

@@ -51,7 +51,7 @@ export function KeywordServiceSections() {
         <SectionHeading
           eyebrow="More Home Salon Services"
           title="Facials, skincare, waxing and threading at your location"
-          description="24Beauty covers the high-demand beauty categories clients search for when they need salon-grade care at home, hotel, office or villa."
+          description="HomeSalon24 covers the high-demand beauty categories clients search for when they need salon-grade care at home, hotel, office or villa."
         />
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           {serviceGroups.map(({ title, description, image, alt, icon: Icon, terms, cta, bookingName }) => (

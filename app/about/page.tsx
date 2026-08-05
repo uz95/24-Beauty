@@ -20,9 +20,9 @@ const reasons = [
 ];
 
 export const metadata: Metadata = createPageMetadata({
-  title: "About 24Beauty | 24/7 Home Beauty Services UAE",
+  title: "About HomeSalon24 | 24/7 Home Beauty Services UAE",
   description:
-    "Learn about 24Beauty, a UAE home beauty service offering hair, makeup, nails, lashes and more at homes, hotels, offices and villas.",
+    "Learn about HomeSalon24, a UAE home beauty service offering hair, makeup, nails, lashes and more at homes, hotels, offices and villas.",
   path: "/about",
 });
 
@@ -38,7 +38,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Us"
         title="Redefining the UAE beauty experience at home"
-        description="24Beauty brings premium, on-demand beauty services to your home, hotel, office or villa, with professional support available around the clock."
+        description="HomeSalon24 brings premium, on-demand beauty services to your home, hotel, office or villa, with professional support available around the clock."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "About Us" },
@@ -51,7 +51,7 @@ export default function AboutPage() {
           <div>
             <SectionHeading
               title="Luxury, convenience and professional care"
-              description="At 24Beauty, the concept is built around making salon-quality services easier to access across the UAE. The brand focuses on professional hair, makeup, nails, lashes, massage, facial and bridal appointments delivered with care and convenience."
+              description="At HomeSalon24, the concept is built around making salon-quality services easier to access across the UAE. The brand focuses on professional hair, makeup, nails, lashes, massage, facial and bridal appointments delivered with care and convenience."
             />
             <p className="mt-5 text-base leading-8 text-brand-muted">
               The upcoming Beauty Map app is planned to make booking and expert matching easier. Until those app features are connected, WhatsApp remains the primary booking method.
@@ -60,7 +60,7 @@ export default function AboutPage() {
           <div className="relative min-h-[420px] overflow-hidden rounded-card shadow-card">
             <Image
               src="/images/hero-beauty-service.jpg"
-              alt="24Beauty home salon concept with professional beauty service"
+              alt="HomeSalon24 home salon concept with professional beauty service"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
@@ -71,7 +71,7 @@ export default function AboutPage() {
       <section className="section-y bg-brand-soft" id="experts">
         <div className="container">
           <SectionHeading
-            eyebrow="Why customers choose 24Beauty"
+            eyebrow="Why customers choose HomeSalon24"
             title="Built around privacy, flexibility and expert beauty support"
             align="center"
           />

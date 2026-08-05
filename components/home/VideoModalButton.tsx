@@ -39,7 +39,7 @@ export function VideoModalButton() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="24Beauty experience video"
+          aria-label="HomeSalon24 experience video"
           className="fixed inset-0 z-[90] grid place-items-center bg-slate-950/88 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setOpen(false);
@@ -61,7 +61,7 @@ export function VideoModalButton() {
               autoPlay
               playsInline
               preload="metadata"
-              aria-label="24Beauty home salon experience"
+              aria-label="HomeSalon24 home salon experience"
               className="aspect-[9/16] max-h-[86vh] w-full bg-slate-950 object-contain"
             >
               Your browser does not support the video element.

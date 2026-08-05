@@ -7,7 +7,7 @@ type WhatsAppButtonProps = {
   message: string;
   children: React.ReactNode;
   className?: string;
-  variant?: "primary" | "secondary" | "white";
+  variant?: "primary" | "secondary" | "white" | "outline-white";
 };
 
 export function WhatsAppButton({
@@ -27,6 +27,8 @@ export function WhatsAppButton({
         variant === "secondary" &&
           "border border-brand-border bg-white text-brand-text shadow-sm hover:border-brand-blue hover:text-brand-blue",
         variant === "white" && "bg-white text-brand-blue shadow-soft hover:bg-brand-soft",
+        variant === "outline-white" &&
+          "border border-white/50 bg-transparent text-white backdrop-blur hover:bg-white/15",
         className,
       )}
     >

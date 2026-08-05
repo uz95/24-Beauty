@@ -3,17 +3,19 @@ import { Camera, CircleUserRound, MessageCircle, Music2, Phone } from "lucide-re
 import { footerLinks } from "@/data/navigation";
 import { bookingMessages, createWhatsAppLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
+const payMethods = ["VISA", "MC", " Pay", "GPay", "Ziina"];
+
 export function Footer() {
   return (
-    <footer className="border-t border-brand-border bg-white">
-      <div className="container grid gap-10 py-12 md:grid-cols-[1.2fr_2fr_1fr]">
+    <footer className="bg-[#040A22] text-[#93A1C4]">
+      <div className="container grid gap-10 py-14 md:grid-cols-[1.2fr_2fr_1fr]">
         <div>
-          <Link href="/" className="heading-serif text-3xl font-semibold text-brand-text">
-            24BEAUTY
+          <Link href="/" className="heading-serif text-3xl font-semibold text-white">
+            HOME<span className="text-brand-blue">SALON</span>24
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-7 text-brand-muted">
-            UAE’s 24/7 home beauty service for salon-grade hair, makeup, nails,
-            lashes, massage, facial, spa and bridal appointments.
+          <p className="mt-4 max-w-xs text-sm font-light leading-7">
+            UAE&rsquo;s 24/7 home beauty service for salon-grade hair, makeup, nails, lashes,
+            massage, facial, spa and bridal appointments.
           </p>
           <div className="mt-5 flex gap-3">
             {[
@@ -24,7 +26,7 @@ export function Footer() {
               <span
                 key={label}
                 aria-label={`${label} pending`}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-border text-brand-muted"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#93A1C4] transition hover:border-brand-blue hover:text-white"
               >
                 <Icon size={18} aria-hidden />
               </span>
@@ -39,9 +41,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-brand-text">Contact</h2>
-          <div className="mt-4 grid gap-3 text-sm text-brand-muted">
-            <a href="tel:+971522031830" className="flex items-center gap-2 hover:text-brand-blue">
+          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Book Anytime</h2>
+          <div className="mt-4 grid gap-3 text-sm font-light">
+            <a href="tel:+971522031830" className="flex items-center gap-2 transition hover:text-white">
               <Phone size={16} aria-hidden />
               {WHATSAPP_DISPLAY}
             </a>
@@ -49,28 +51,39 @@ export function Footer() {
               href={createWhatsAppLink(bookingMessages.general)}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 hover:text-brand-blue"
+              className="flex items-center gap-2 transition hover:text-white"
             >
               <MessageCircle size={16} aria-hidden />
-              WhatsApp booking
+              WhatsApp booking 24/7
             </a>
-            <span>UAE-wide service</span>
-            <span>Available 24/7</span>
+            <Link href="/book" className="transition hover:text-white">
+              Book online with a secure deposit
+            </Link>
+            <span>Dubai · Abu Dhabi · Sharjah · UAE-wide</span>
           </div>
-          <div className="mt-5 grid gap-2">
-            <span className="rounded-xl border border-brand-border px-4 py-3 text-center text-xs font-bold text-brand-muted">
-              App Store - Coming Soon
-            </span>
-            <span className="rounded-xl border border-brand-border px-4 py-3 text-center text-xs font-bold text-brand-muted">
-              Google Play - Coming Soon
-            </span>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {payMethods.map((method) => (
+              <span
+                key={method}
+                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#B9C6E8]"
+              >
+                {method}
+              </span>
+            ))}
           </div>
         </div>
       </div>
-      <div className="border-t border-brand-border py-5">
-        <div className="container flex flex-col gap-2 text-sm text-brand-muted md:flex-row md:items-center md:justify-between">
-          <span>© 2026 24Beauty. All rights reserved.</span>
-          <span>Designed for premium UAE home beauty booking.</span>
+      <div className="border-t border-white/10 py-5">
+        <div className="container flex flex-col gap-2 text-sm md:flex-row md:items-center md:justify-between">
+          <span>© 2026 HomeSalon24. All rights reserved.</span>
+          <span className="flex gap-4">
+            <Link href="/privacy-policy" className="transition hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-and-conditions" className="transition hover:text-white">
+              Terms &amp; Conditions
+            </Link>
+          </span>
         </div>
       </div>
     </footer>
@@ -86,11 +99,11 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-brand-text">{title}</h2>
-      <ul className="mt-4 grid gap-3 text-sm text-brand-muted">
+      <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">{title}</h2>
+      <ul className="mt-4 grid gap-3 text-sm font-light">
         {links.map((link) => (
           <li key={`${title}-${link.href}`}>
-            <Link href={link.href} className="hover:text-brand-blue">
+            <Link href={link.href} className="transition hover:text-white">
               {link.label}
             </Link>
           </li>
