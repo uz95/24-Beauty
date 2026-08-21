@@ -75,6 +75,12 @@ export const bookingCategories: BookingCategory[] = [
     image: "/images/service-bridal-prep.jpg",
     description: "Bridal hair, makeup & event beauty",
   },
+  {
+    id: "packages",
+    name: "Packages",
+    image: "/images/gallery-hotel-glam.jpg",
+    description: "Monthly memberships, bridal & VIP packages",
+  },
 ];
 
 export const bookingServices: Record<string, BookingServiceItem[]> = {
@@ -191,6 +197,12 @@ export const bookingServices: Record<string, BookingServiceItem[]> = {
     { id: "bridal-makeup-full", name: "Bridal makeup", description: "Long-lasting bridal makeup.", priceAed: 1500, from: true },
     { id: "vip-bridal-package", name: "VIP bridal package", description: "Complete bridal beauty experience.", priceAed: null },
     { id: "wedding-party-makeup", name: "Wedding party makeup", description: "Makeup for bridesmaids and family.", priceAed: null },
+  ],
+  packages: [
+    { id: "gold-package", name: "Gold Package", description: "Monthly plan for regular salon-grade care at home. Covers the first month.", priceAed: 1199, from: true },
+    { id: "monthly-beauty-membership", name: "Monthly Beauty Membership", description: "Flexible monthly beauty care for recurring home appointments. Covers the first month.", priceAed: 1599, from: true },
+    { id: "vip-package", name: "VIP Package", description: "Premium private beauty support with priority coordination. Covers the first month.", priceAed: 1999, from: true },
+    { id: "bridal-package", name: "Bridal Package", description: "Bridal hair and makeup planning, event-ready styling, optional nails and lashes.", priceAed: 2950, from: true },
   ],
 };
 

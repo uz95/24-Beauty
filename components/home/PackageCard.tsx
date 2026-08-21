@@ -45,7 +45,7 @@ export function PackageCard({ item }: { item: (typeof packages)[number] }) {
         Reserve this package
       </Link>
       <p className="mt-3 text-center text-[11px] text-brand-muted">
-        AED 100 deposit today · balance after service
+        Pay online · confirmed instantly · Secured by Ziina
       </p>
     </article>
   );

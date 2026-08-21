@@ -34,7 +34,11 @@ const stepLabels = ["Category", "Services", "Details", "Pay & Confirm"];
 
 export function BookingFlow() {
   const searchParams = useSearchParams();
-  const preselected = searchParams.get("service") ?? searchParams.get("category") ?? "";
+  const preselected =
+    searchParams.get("service") ??
+    searchParams.get("category") ??
+    searchParams.get("package") ??
+    "";
   const cancelled = searchParams.get("cancelled") === "1";
 
   const initial = useMemo(() => {
