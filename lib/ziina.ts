@@ -24,11 +24,6 @@ export function isZiinaTestMode() {
   return process.env.ZIINA_TEST_MODE !== "false";
 }
 
-export function depositAmountAed() {
-  const parsed = Number(process.env.BOOKING_DEPOSIT_AED);
-  return Number.isFinite(parsed) && parsed >= 2 ? parsed : 100;
-}
-
 async function ziinaFetch(path: string, init?: RequestInit): Promise<ZiinaPaymentIntent> {
   const apiKey = process.env.ZIINA_API_KEY;
   if (!apiKey) {

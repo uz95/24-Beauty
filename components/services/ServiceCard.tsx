@@ -26,9 +26,6 @@ export function ServiceCard({ service, compact = false }: { service: Service; co
             aria-hidden
           />
 
-          <span className="absolute left-3.5 top-3.5 inline-flex items-center rounded-pill border border-white/25 bg-white/15 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white backdrop-blur-md">
-            {service.price}
-          </span>
           <span className="absolute right-3.5 top-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-brand-blue shadow-sm transition duration-300 group-hover:bg-brand-blue group-hover:text-white">
             <Icon size={17} aria-hidden />
           </span>

@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { createPageMetadata } from "@/lib/metadata";
+import { notifyOwnerBookingPaid } from "@/lib/notify";
 import { createWhatsAppLink } from "@/lib/whatsapp";
 import { getPaymentIntent, isZiinaConfigured } from "@/lib/ziina";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Booking Confirmed | HomeSalon24 UAE",
-  description: "Your HomeSalon24 home appointment deposit has been received.",
+  description: "Your HomeSalon24 home appointment has been paid and confirmed.",
   path: "/booking/success",
 });
 
@@ -28,14 +29,24 @@ export default async function BookingSuccessPage({
       const intent = await getPaymentIntent(pi);
       status = intent.status === "completed" ? "completed" : "pending";
       summary = intent.message ?? "";
+
+      if (status === "completed") {
+        // Automatic owner alert with the full appointment details.
+        await notifyOwnerBookingPaid({
+          paymentIntentId: intent.id,
+          reference: ref,
+          amountAed: intent.amount / 100,
+          summary,
+        });
+      }
     } catch {
       status = "unknown";
     }
   }
 
   const confirmMessage = summary
-    ? `Hello HomeSalon24, I just paid my booking deposit. ${summary}`
-    : `Hello HomeSalon24, I just paid my booking deposit${ref ? ` (ref ${ref})` : ""}. Please confirm my appointment.`;
+    ? `Hello HomeSalon24, I just paid for my booking. ${summary}`
+    : `Hello HomeSalon24, I just paid for my booking${ref ? ` (ref ${ref})` : ""}. Please confirm my appointment.`;
 
   return (
     <main className="bg-brand-soft pb-24 pt-[calc(var(--header-height)+56px)]">
@@ -45,11 +56,11 @@ export default async function BookingSuccessPage({
             <CheckCircle2 size={40} aria-hidden />
           </span>
           <h1 className="heading-serif mt-5 text-3xl font-semibold text-brand-text">
-            {status === "completed" ? "Booking confirmed!" : "Payment received — confirming…"}
+            {status === "completed" ? "Booking paid & confirmed!" : "Payment received — confirming…"}
           </h1>
           <p className="mt-3 text-sm leading-6 text-brand-muted">
             {status === "completed"
-              ? "Your deposit has been received and your slot is reserved. Our team will message you on WhatsApp to confirm the exact arrival time."
+              ? "Your payment has been received and your appointment is confirmed. Our team has been notified and will message you on WhatsApp with the exact arrival time."
               : "Thanks! We're verifying your payment. If you're not contacted shortly, tap the button below and our team will confirm your booking right away."}
           </p>
           {ref ? (
@@ -58,8 +69,8 @@ export default async function BookingSuccessPage({
             </p>
           ) : null}
           <p className="mt-4 text-xs text-brand-muted">
-            Your deposit is fully deducted from the final price. Free cancellation up to 4 hours
-            before your appointment.
+            Extra charges may apply for hotels, late-night visits and transport. Free cancellation
+            up to 4 hours before your appointment.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <a
@@ -69,7 +80,7 @@ export default async function BookingSuccessPage({
               className="btn-shimmer inline-flex min-h-12 items-center justify-center gap-2 rounded-pill bg-gradient-to-r from-brand-dark to-brand-blue px-7 text-sm font-bold text-white shadow-glow"
             >
               <MessageCircle size={16} aria-hidden />
-              Confirm on WhatsApp
+              Chat on WhatsApp
             </a>
             <Link
               href="/"

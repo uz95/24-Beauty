@@ -6,7 +6,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createPageMetadata({
   title: "Book a Home Beauty Service | HomeSalon24 UAE",
   description:
-    "Book verified female beauty professionals at your home, hotel, office or villa across the UAE. Reserve your slot in under a minute with a small secure deposit.",
+    "Book verified female beauty professionals at your home, hotel, office or villa across the UAE. Choose your services, see the full price, and pay securely online to confirm.",
   path: "/book",
 });
 
@@ -22,7 +22,8 @@ export default function BookPage() {
             Reserve your appointment
           </h1>
           <p className="mt-2 text-sm text-brand-muted">
-            Choose a service, pick your time, and lock your slot with a small secure deposit.
+            Choose your services, pick your time, and pay securely online — your appointment is
+            confirmed instantly.
           </p>
         </div>
         <Suspense fallback={null}>
