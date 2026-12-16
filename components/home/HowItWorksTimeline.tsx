@@ -7,11 +7,11 @@ import { steps as detailedSteps } from "@/data/how-it-works";
 const steps = [
   {
     title: "Choose",
-    text: "Pick your services and see the total before you pay. Any hour, any day.",
+    text: "Pick your services and see the estimated total. Any hour, any day.",
   },
   {
-    title: "Pay online",
-    text: "Card, Apple Pay or Google Pay, through Ziina. Cancel free up to 4 hours before.",
+    title: "Send on WhatsApp",
+    text: "Your booking is written for you. Press send and we confirm the time. Cancel free up to 4 hours before.",
   },
   {
     title: "Open the door",

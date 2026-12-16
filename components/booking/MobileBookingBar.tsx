@@ -19,7 +19,7 @@ export function MobileBookingBar() {
           href={createWhatsAppLink(bookingMessages.general)}
           target="_blank"
           rel="noreferrer"
-          className={booking ? "btn btn-line flex-1" : "btn btn-line px-5"}
+          className={booking ? "btn btn-line flex-1" : "btn btn-whatsapp flex-1 px-4"}
         >
           <MessageCircle size={20} aria-hidden />
           {booking ? "Need help? Ask on WhatsApp" : "WhatsApp"}

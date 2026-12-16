@@ -150,6 +150,15 @@
     border-color: var(--ink);
   }
 
+  .btn-whatsapp {
+    color: #fff;
+    background: #0f7f43;
+  }
+
+  .btn-whatsapp:hover {
+    background: #0a6434;
+  }
+
   .btn-light {
     color: var(--ink);
     background: #fff;

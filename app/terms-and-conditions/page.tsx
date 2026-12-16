@@ -34,7 +34,7 @@ export default function TermsPage() {
           {[
             {
               title: "Bookings",
-              text: "Appointments can be booked online, on WhatsApp or by phone. An online booking is confirmed when payment is complete. Other bookings are confirmed when the HomeSalon24 team confirms service, location, timing and availability.",
+              text: "Appointments are requested on WhatsApp or by phone. The booking page prepares a WhatsApp message for you to send. A booking is confirmed when the HomeSalon24 team confirms service, location, timing and availability.",
             },
             {
               title: "Availability",
@@ -54,7 +54,7 @@ export default function TermsPage() {
             },
             {
               title: "Payments",
-              text: "Online bookings are paid in full at the time of booking through Ziina, by card, Apple Pay or Google Pay. For bookings made on WhatsApp, the booking team confirms the payment method with you.",
+              text: "No payment is taken on this website. The booking team confirms the payment method and timing with you before your appointment.",
             },
           ].map((section) => (
             <article key={section.title} className="grid gap-3 md:grid-cols-[1fr_1.6fr] md:gap-12" id={section.title === "Cancellations" ? "cancellations" : undefined}>

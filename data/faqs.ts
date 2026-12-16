@@ -2,7 +2,7 @@ export const generalFaqs = [
   {
     question: "How do I book a HomeSalon24 appointment?",
     answer:
-      "Choose your services and time on the booking page and pay online, or message us on WhatsApp at +971 52 203 1830.",
+      "Choose your services and time on the booking page and send the booking to us on WhatsApp. You can also message or call +971 52 203 1830.",
   },
   {
     question: "Is HomeSalon24 available 24 hours?",
@@ -22,7 +22,7 @@ export const generalFaqs = [
   {
     question: "How do payments work?",
     answer:
-      "Online bookings are paid in full through Ziina by card, Apple Pay or Google Pay. If you book on WhatsApp, the team confirms how to pay.",
+      "Nothing is paid on the website. The team confirms the price and how to pay on WhatsApp before your appointment.",
   },
 ];
 

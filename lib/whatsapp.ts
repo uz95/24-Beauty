@@ -17,23 +17,31 @@ export const bookingMessages = {
     `Hello HomeSalon24, I would like to book a home beauty service in ${location}.`,
   bookingBar: (service: string, location: string, dateTime: string) =>
     `Hello HomeSalon24, I would like to book ${service} in ${location} on ${dateTime}. Please confirm availability.`,
-  fullBooking: (
-    services: string[],
-    persons: number,
-    location: string,
-    dateTime: string,
-    total?: string,
-  ) =>
+  fullBooking: (booking: {
+    services: string[];
+    persons: number;
+    location: string;
+    dateTime: string;
+    total: string;
+    name: string;
+    phone: string;
+    notes: string;
+  }) =>
     [
       "Hello HomeSalon24, I would like to book:",
-      services.length ? services.map((name) => `• ${name}`).join("\n") : "• (services to discuss)",
-      `Persons: ${persons}`,
-      `Location: ${location}`,
-      dateTime ? `Date & time: ${dateTime}` : "",
-      total ? `Estimated total: ${total}` : "",
+      ...booking.services.map((service) => `• ${service}`),
+      "",
+      `Name: ${booking.name}`,
+      `Phone: ${booking.phone}`,
+      `Persons: ${booking.persons}`,
+      `Location: ${booking.location}`,
+      `Date and time: ${booking.dateTime}`,
+      booking.total ? `Estimated total: ${booking.total}` : null,
+      booking.notes ? `Notes: ${booking.notes}` : null,
+      "",
       "Please confirm availability.",
     ]
-      .filter(Boolean)
+      .filter((line) => line !== null)
       .join("\n"),
   assistant:
     "Hello HomeSalon24, I need help choosing the right beauty service or package.",

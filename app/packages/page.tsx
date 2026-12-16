@@ -18,7 +18,7 @@ const packageFaqs = [
   {
     question: "Are package prices final?",
     answer:
-      "Package prices are shown as starting prices. Final details, inclusions and availability should be confirmed with the booking team before payment.",
+      "Package prices are shown as starting prices. Final details, inclusions and availability are confirmed with the booking team on WhatsApp.",
   },
   {
     question: "Can I book a package for a hotel or villa?",

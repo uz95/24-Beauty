@@ -47,7 +47,7 @@ export default function HowItWorksPage() {
       <PageHero
         hour={16.6}
         title="How a visit works"
-        description="You choose, pay online and open the door. Here is each step."
+        description="You choose, send it on WhatsApp and open the door. Here is each step."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "How it works" }]}
       >
         <Link href="/book" className="btn btn-primary">
