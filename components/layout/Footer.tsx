@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
+import { cities } from "@/data/cities";
 import { footerLinks } from "@/data/navigation";
 import { bookingMessages, createWhatsAppLink, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 export function Footer() {
   return (
     <footer className="bg-ink text-white">
-      <div className="container grid gap-12 pb-14 pt-16 lg:grid-cols-[1.3fr_2fr]">
+      <div className="container grid gap-12 pb-14 pt-16 lg:grid-cols-[1.1fr_2fr]">
         <div>
           <a
             href={`tel:+${WHATSAPP_NUMBER}`}
@@ -27,8 +28,12 @@ export function Footer() {
             Book on WhatsApp
           </a>
         </div>
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 sm:gap-8">
           <FooterColumn title="Services" links={footerLinks.services} />
+          <FooterColumn
+            title="Cities"
+            links={cities.map((city) => ({ label: city.name, href: `/home-salon/${city.slug}` }))}
+          />
           <FooterColumn title="Company" links={footerLinks.company} />
           <FooterColumn title="Support" links={footerLinks.support} />
         </div>

@@ -121,3 +121,27 @@ export function serviceSchema(name: string, description: string) {
     },
   };
 }
+
+/** A service offered in one city. Deliberately not a LocalBusiness: there is no branch there. */
+export function cityServiceSchema(input: { city: string; areas: string[]; description: string; url: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Home salon in ${input.city}`,
+    serviceType: "Home salon and beauty services",
+    description: input.description,
+    url: input.url,
+    areaServed: {
+      "@type": "City",
+      name: input.city,
+      containedInPlace: { "@type": "Country", name: "United Arab Emirates" },
+      containsPlace: input.areas.map((name) => ({ "@type": "Place", name })),
+    },
+    provider: {
+      "@type": "BeautySalon",
+      name: siteConfig.name,
+      telephone: siteConfig.phone,
+      url: siteConfig.url,
+    },
+  };
+}
