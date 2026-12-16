@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, MessageCircle, Minus, Plus, Users } from "lucide-react";
 import {
@@ -15,7 +15,7 @@ import {
   getCategoryServices,
 } from "@/data/booking-services";
 import { serviceCatalog } from "@/data/services";
-import { dubaiAreas, emirates } from "@/data/locations";
+import { areaLabel, cities } from "@/data/cities";
 import { bookingTimes } from "@/lib/day";
 import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -88,7 +88,6 @@ export function BookingFlow() {
 
   const category = getCategory(categoryId);
   const services = getCategoryServices(categoryId);
-  const areaOptions = useMemo(() => [...dubaiAreas, ...emirates], []);
 
   const selectedServices = services.filter((item) => selectedIds.includes(item.id));
   const perPersonTotal = selectedServices.reduce((sum, item) => sum + (item.priceAed ?? 0), 0);
@@ -382,10 +381,15 @@ export function BookingFlow() {
             </Field>
             <Field label="Emirate / Area">
               <select value={area} onChange={(event) => setArea(event.target.value)} className={inputClass}>
-                {areaOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
+                {cities.map((city) => (
+                  <optgroup key={city.slug} label={city.name}>
+                    {city.areas.map((item) => (
+                      <option key={item} value={areaLabel(city, item)}>
+                        {item}
+                      </option>
+                    ))}
+                    <option value={city.name}>{city.name}, another area</option>
+                  </optgroup>
                 ))}
               </select>
             </Field>

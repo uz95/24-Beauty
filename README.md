@@ -27,6 +27,10 @@ npm run build
 4. Run `npm run build` as the production build command.
 5. Update `siteConfig.url` in `lib/metadata.ts` if the production domain is not `https://www.24beauty.ae`.
 
+## City pages
+
+`/home-salon` lists the cities and `/home-salon/<city>` is written from `data/cities.ts`. Write new cities from scratch instead of copying one and changing the name.
+
 ## Design
 
 The home page is built around the hour of the day in Dubai.
