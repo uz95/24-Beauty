@@ -10,29 +10,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        brand: {
-          blue: "var(--color-primary-blue)",
-          dark: "var(--color-dark-blue)",
-          navy: "var(--color-navy)",
-          navy2: "var(--color-navy-2)",
-          soft: "var(--color-soft-blue)",
-          text: "var(--color-main-text)",
-          muted: "var(--color-secondary-text)",
-          border: "var(--color-light-border)",
-          gold: "var(--color-accent-gold)",
-        },
+        ink: "var(--ink)",
+        mute: "var(--mute)",
+        polish: "var(--polish)",
+        "polish-dark": "var(--polish-dark)",
+        blush: "var(--blush)",
+        powder: "var(--powder)",
+        brass: "var(--brass)",
+        line: "var(--line)",
+      },
+      fontFamily: {
+        display: ["var(--font-display)", "Optima", "Candara", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
       },
       borderRadius: {
-        card: "var(--radius-card)",
-        pill: "var(--radius-pill)",
+        photo: "10px",
+        panel: "18px",
       },
-      boxShadow: {
-        card: "var(--shadow-card)",
-        soft: "var(--shadow-soft)",
-        glow: "var(--shadow-glow)",
-      },
-      maxWidth: {
-        container: "var(--container-width)",
+      transitionTimingFunction: {
+        wipe: "cubic-bezier(0.7, 0, 0.15, 1)",
       },
     },
   },

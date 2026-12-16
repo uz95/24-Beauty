@@ -3,6 +3,8 @@ import { Crown, Gem, HeartHandshake, Sparkles } from "lucide-react";
 export const packages = [
   {
     id: "monthly-beauty-membership",
+    image: "/images/gallery-waves.jpg",
+    position: "50% 25%",
     name: "Monthly Beauty Membership",
     price: "From AED 1,599/month",
     description: "Flexible monthly beauty care for recurring home appointments.",
@@ -17,6 +19,8 @@ export const packages = [
   },
   {
     id: "bridal-package",
+    image: "/images/bridal-veil.jpg",
+    position: "50% 84%",
     name: "Bridal Package",
     price: "From AED 2,950",
     description: "A polished beauty experience for weddings and bridal events.",
@@ -31,6 +35,8 @@ export const packages = [
   },
   {
     id: "vip-package",
+    image: "/images/keratin-treatment.jpg",
+    position: "50% 25%",
     name: "VIP Package",
     price: "From AED 1,999/month",
     description: "Premium private beauty support with priority coordination.",
@@ -45,6 +51,8 @@ export const packages = [
   },
   {
     id: "gold-package",
+    image: "/images/gallery-nails.jpg",
+    position: "50% 30%",
     name: "Gold Package",
     price: "From AED 1,199/month",
     description: "A compact package for regular salon-grade care at home.",

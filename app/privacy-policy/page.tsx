@@ -21,17 +21,16 @@ export default function PrivacyPolicyPage() {
         ])}
       />
       <PageHero
-        compact
-        eyebrow="Privacy"
+        hour={13}
         title="Privacy Policy"
-        description="This page explains how HomeSalon24 booking enquiries and customer information should be handled. Review with legal counsel before publishing."
+        description="How we use the details you share when you book or message us."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Privacy Policy" },
         ]}
       />
-      <section className="section-y bg-white">
-        <div className="container max-w-4xl space-y-8 text-brand-muted">
+      <section className="section-y">
+        <div className="container grid gap-12">
           {[
             {
               title: "Information we collect",
@@ -51,16 +50,16 @@ export default function PrivacyPolicyPage() {
             },
             {
               title: "Retention and updates",
-              text: "Customer enquiry details should be retained only for legitimate business purposes and updated or removed on reasonable request, subject to applicable law.",
+              text: "Customer enquiry details are retained only for legitimate business purposes and updated or removed on reasonable request, subject to applicable law.",
             },
             {
               title: "Contact",
               text: "For privacy questions, contact HomeSalon24 through WhatsApp or by phone at +971 52 203 1830.",
             },
           ].map((section) => (
-            <article key={section.title}>
-              <h2 className="heading-serif text-3xl font-semibold text-brand-text">{section.title}</h2>
-              <p className="mt-3 leading-8">{section.text}</p>
+            <article key={section.title} className="grid gap-3 md:grid-cols-[1fr_1.6fr] md:gap-12">
+              <h2 className="text-[1.9rem]">{section.title}</h2>
+              <p className="max-w-[64ch] text-lg text-mute">{section.text}</p>
             </article>
           ))}
         </div>

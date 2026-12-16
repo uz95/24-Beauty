@@ -2,12 +2,12 @@ export const generalFaqs = [
   {
     question: "How do I book a HomeSalon24 appointment?",
     answer:
-      "Send a WhatsApp message or call +971 52 203 1830. The booking team will help confirm the service, location, date and available time.",
+      "Choose your services and time on the booking page and pay online, or message us on WhatsApp at +971 52 203 1830.",
   },
   {
     question: "Is HomeSalon24 available 24 hours?",
     answer:
-      "HomeSalon24 promotes 24/7 booking and home beauty services across the UAE. Same-day and late-night appointments are subject to availability.",
+      "Yes. You can book at any hour. Same-day and late-night appointments depend on who is free near you.",
   },
   {
     question: "Where can I book a home salon service?",
@@ -17,12 +17,12 @@ export const generalFaqs = [
   {
     question: "Do you provide female beauty professionals?",
     answer:
-      "HomeSalon24 presents its service as professional female beauty experts for hair, makeup, nails, lashes, massage, facial and bridal appointments.",
+      "Yes. If you would like a female professional, say so when you book.",
   },
   {
     question: "How do payments work?",
     answer:
-      "Payment options are confirmed by the booking team before your appointment. App-based payments and live tracking should be treated as coming soon unless connected.",
+      "Online bookings are paid in full through Ziina by card, Apple Pay or Google Pay. If you book on WhatsApp, the team confirms how to pay.",
   },
 ];
 
@@ -35,7 +35,7 @@ export const seoFaqs = [
   {
     question: "Does HomeSalon24 provide female beauty professionals?",
     answer:
-      "Yes. HomeSalon24 focuses on professional female beauty experts for home, hotel, office and villa appointments.",
+      "Yes. If you would like a female professional, say so when you book.",
   },
   {
     question: "Can I book a same-day home salon appointment?",
@@ -65,12 +65,12 @@ export const seoFaqs = [
   {
     question: "How do I make a booking?",
     answer:
-      "Use the WhatsApp booking button, then share your service, location, preferred date and preferred time.",
+      "Use the booking page to choose a service, place and time, or message us on WhatsApp with the same details.",
   },
   {
     question: "Is HomeSalon24 available 24 hours?",
     answer:
-      "HomeSalon24 promotes 24/7 availability. Appointments are confirmed by the booking team and remain subject to availability.",
+      "Yes. You can book at any hour. Same-day and late-night appointments depend on who is free near you.",
   },
   {
     question: "Do you provide bridal beauty services at home?",

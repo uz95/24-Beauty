@@ -1,41 +1,27 @@
 import type { Metadata } from "next";
-import { Clock, CreditCard, Headphones, ShieldCheck, Sparkles } from "lucide-react";
-import { WhatsAppButton } from "@/components/booking/WhatsAppButton";
+import Link from "next/link";
+import { FinalCTA } from "@/components/home/FinalCTA";
 import { HowItWorksTimeline } from "@/components/home/HowItWorksTimeline";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StructuredData } from "@/components/seo/StructuredData";
-import { generalFaqs } from "@/data/faqs";
-import { bookingMessages } from "@/lib/whatsapp";
 import { createPageMetadata, siteConfig } from "@/lib/metadata";
+import { generalFaqs } from "@/data/faqs";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 
-const processCards = [
+const expectations = [
   {
-    title: "Booking process",
-    text: "Share your service, location, preferred date and preferred time through WhatsApp.",
-    icon: Clock,
+    title: "Before we arrive",
+    text: "We confirm the service, the address and your arrival time on WhatsApp. At a hotel, tell us the room number and how to reach it.",
   },
   {
-    title: "Expert verification",
-    text: "HomeSalon24 presents its professionals as trained, verified and salon-grade service providers.",
-    icon: ShieldCheck,
+    title: "The setup",
+    text: "Your stylist brings the kit and salon products for your booking. A chair, a power socket and decent light are enough.",
   },
   {
-    title: "Hygiene standards",
-    text: "Appointments should use hygienic tools, clean setup and professional salon products.",
-    icon: Sparkles,
-  },
-  {
-    title: "Payment information",
-    text: "Payment options are confirmed by the booking team before your appointment.",
-    icon: CreditCard,
-  },
-  {
-    title: "Customer support",
-    text: "The booking team can help with location details, timing changes and service questions.",
-    icon: Headphones,
+    title: "If plans change",
+    text: "Message us on WhatsApp. Cancelling is free up to 4 hours before your appointment.",
   },
 ];
 
@@ -59,43 +45,36 @@ export default function HowItWorksPage() {
         ]}
       />
       <PageHero
-        eyebrow="How It Works"
-        title="Book premium beauty at home in a few simple steps"
-        description="HomeSalon24 is designed around WhatsApp booking, flexible scheduling and professional home beauty services across the UAE."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "How It Works" },
-        ]}
+        hour={16.6}
+        title="How a visit works"
+        description="You choose, pay online and open the door. Here is each step."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "How it works" }]}
       >
-        <WhatsAppButton message={bookingMessages.general}>Book on WhatsApp</WhatsAppButton>
+        <Link href="/book" className="btn btn-primary">
+          Book now
+        </Link>
       </PageHero>
       <HowItWorksTimeline expanded />
-      <section className="section-y bg-brand-soft">
+      <section className="section-y">
         <div className="container">
-          <SectionHeading
-            title="What to expect"
-            description="The booking team confirms availability, timing and any location-specific details before your appointment."
-            align="center"
-          />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
-            {processCards.map(({ title, text, icon: Icon }) => (
-              <article key={title} className="rounded-card border border-brand-border bg-white p-5 shadow-soft">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand-blue">
-                  <Icon size={22} aria-hidden />
-                </span>
-                <h2 className="mt-5 text-lg font-bold text-brand-text">{title}</h2>
-                <p className="mt-3 text-sm leading-6 text-brand-muted">{text}</p>
-              </article>
+          <SectionHeading title="What to expect" />
+          <dl className="mt-10 border-t border-line">
+            {expectations.map((item) => (
+              <div key={item.title} className="grid gap-2 border-b border-line py-7 md:grid-cols-[1fr_1.4fr] md:gap-10">
+                <dt className="font-display text-[1.9rem] font-[640] leading-tight">{item.title}</dt>
+                <dd className="max-w-[58ch] text-lg text-mute">{item.text}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
-      <section className="section-y bg-white" id="faq">
-        <div className="container grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading title="Booking FAQ" description="Key details before you confirm." />
+      <section className="section-y bg-powder" id="faq">
+        <div className="container grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading title="Booking questions" />
           <FAQAccordion items={generalFaqs} />
         </div>
       </section>
+      <FinalCTA />
     </main>
   );
 }

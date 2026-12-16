@@ -21,46 +21,45 @@ export default function TermsPage() {
         ])}
       />
       <PageHero
-        compact
-        eyebrow="Terms"
+        hour={13}
         title="Terms and Conditions"
-        description="These terms are a practical starting point for home beauty bookings and should be reviewed by legal counsel before publishing."
+        description="The terms that apply when you book a home beauty appointment."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Terms and Conditions" },
         ]}
       />
-      <section className="section-y bg-white">
-        <div className="container max-w-4xl space-y-8 text-brand-muted">
+      <section className="section-y">
+        <div className="container grid gap-12">
           {[
             {
               title: "Bookings",
-              text: "Appointments are requested through WhatsApp or phone. A booking is confirmed only when the HomeSalon24 team confirms service, location, timing and availability.",
+              text: "Appointments can be booked online, on WhatsApp or by phone. An online booking is confirmed when payment is complete. Other bookings are confirmed when the HomeSalon24 team confirms service, location, timing and availability.",
             },
             {
               title: "Availability",
-              text: "HomeSalon24 promotes 24/7 service access. Same-day, late-night and emergency appointments remain subject to expert availability and location access.",
+              text: "Bookings are open 24/7. Same-day, late-night and emergency appointments remain subject to expert availability and location access.",
             },
             {
               title: "Pricing",
-              text: "Prices shown on the website are starting prices where available. Final pricing, package details and any additional charges should be confirmed before the appointment.",
+              text: "Prices shown on the website are starting prices where available. Final pricing, package details and any additional charges are confirmed before the appointment.",
             },
             {
               title: "Customer responsibilities",
-              text: "Customers should provide accurate location details, contact information, access instructions and any relevant service requirements before the appointment.",
+              text: "Please provide accurate location details, contact information, access instructions and any relevant service requirements before the appointment.",
             },
             {
               title: "Cancellations",
-              text: "Cancellation and rescheduling terms should be confirmed by the booking team at the time of booking.",
+              text: "Cancellation is free up to 4 hours before your appointment. To cancel or change the time, contact the booking team on WhatsApp or by phone.",
             },
             {
               title: "Payments",
-              text: "Payment methods and timing are confirmed by the booking team. App payment functionality should be treated as coming soon unless connected.",
+              text: "Online bookings are paid in full at the time of booking through Ziina, by card, Apple Pay or Google Pay. For bookings made on WhatsApp, the booking team confirms the payment method with you.",
             },
           ].map((section) => (
-            <article key={section.title} id={section.title === "Cancellations" ? "cancellations" : undefined}>
-              <h2 className="heading-serif text-3xl font-semibold text-brand-text">{section.title}</h2>
-              <p className="mt-3 leading-8">{section.text}</p>
+            <article key={section.title} className="grid gap-3 md:grid-cols-[1fr_1.6fr] md:gap-12" id={section.title === "Cancellations" ? "cancellations" : undefined}>
+              <h2 className="text-[1.9rem]">{section.title}</h2>
+              <p className="max-w-[64ch] text-lg text-mute">{section.text}</p>
             </article>
           ))}
         </div>

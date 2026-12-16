@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { FinalCTA } from "@/components/home/FinalCTA";
+import { ServiceMenu, categoryAnchor, serviceCategories } from "@/components/services/ServiceMenu";
 import { PageHero } from "@/components/ui/PageHero";
-import { ServiceGrid } from "@/components/services/ServiceGrid";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StructuredData } from "@/components/seo/StructuredData";
-import { serviceCatalog } from "@/data/services";
 import { createPageMetadata, siteConfig } from "@/lib/metadata";
+import { serviceCatalog } from "@/data/services";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 
 export const metadata: Metadata = createPageMetadata({
@@ -15,8 +15,6 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function ServicesPage() {
-  const categories = Array.from(new Set(serviceCatalog.map((service) => service.category)));
-
   return (
     <main>
       <StructuredData
@@ -31,36 +29,29 @@ export default function ServicesPage() {
         ]}
       />
       <PageHero
-        eyebrow="Services"
-        title="Premium home salon services across the UAE"
-        description="Choose from salon-grade hair, makeup, nails, lashes, facials, massage, spa and bridal appointments delivered to homes, hotels, offices and villas."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Services" },
-        ]}
+        hour={12.5}
+        title="Every service, with prices"
+        description="Hair, makeup, nails, lashes, facials, waxing, massage, spa and bridal, at your home, hotel, office or villa."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
       />
-      <section className="section-y bg-white">
-        <div className="container">
-          <SectionHeading
-            title="Complete service menu"
-            description="Prices are shown only where confirmed from the approved source material. The booking team will confirm final pricing and availability on WhatsApp."
-          />
-          <div className="mt-6 flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <a
-                key={category}
-                href={`#${category.toLowerCase()}`}
-                className="rounded-pill border border-brand-border px-4 py-2 text-sm font-bold text-brand-muted transition hover:border-brand-blue hover:text-brand-blue"
-              >
+      <nav
+        aria-label="Service categories"
+        className="sticky top-[var(--header-height)] z-40 border-b border-line bg-white"
+      >
+        <ul className="no-scrollbar container flex gap-7 overflow-x-auto py-4">
+          {serviceCategories.map((category) => (
+            <li key={category}>
+              <a href={`#${categoryAnchor(category)}`} className="whitespace-nowrap font-semibold transition-colors hover:text-polish">
                 {category}
               </a>
-            ))}
-          </div>
-          <div className="mt-10">
-            <ServiceGrid services={serviceCatalog} />
-          </div>
-        </div>
-      </section>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="section-y container">
+        <ServiceMenu />
+      </div>
+      <FinalCTA />
     </main>
   );
 }

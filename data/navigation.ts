@@ -1,18 +1,17 @@
 export const navigation = [
   { label: "Services", href: "/services" },
   { label: "Packages", href: "/packages" },
-  { label: "How It Works", href: "/how-it-works" },
-  { label: "Our Experts", href: "/about#experts" },
-  { label: "About Us", href: "/about" },
+  { label: "How it works", href: "/how-it-works" },
+  { label: "About", href: "/about" },
 ];
 
 export const footerLinks = {
   company: [
-    { label: "About Us", href: "/about" },
+    { label: "About", href: "/about" },
     { label: "Careers", href: "/contact" },
-    { label: "Become a Partner", href: "/contact" },
-    { label: "Blog", href: "/ladies-salon-near-me-uae" },
-    { label: "Contact Us", href: "/contact" },
+    { label: "Become a partner", href: "/contact" },
+    { label: "Ladies salon near me", href: "/ladies-salon-near-me-uae" },
+    { label: "Contact", href: "/contact" },
   ],
   services: [
     { label: "Hair", href: "/services#hair" },
@@ -25,10 +24,9 @@ export const footerLinks = {
     { label: "Spa", href: "/services#spa" },
   ],
   support: [
-    { label: "Help Center", href: "/contact#faq" },
     { label: "FAQ", href: "/contact#faq" },
-    { label: "Cancellation Policy", href: "/terms-and-conditions#cancellations" },
-    { label: "Terms & Conditions", href: "/terms-and-conditions" },
-    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Cancellation policy", href: "/terms-and-conditions#cancellations" },
+    { label: "Terms and conditions", href: "/terms-and-conditions" },
+    { label: "Privacy policy", href: "/privacy-policy" },
   ],
 };
