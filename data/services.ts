@@ -90,8 +90,8 @@ export const homeServices: Service[] = [
     category: "Spa",
     description: "Salon-grade spa rituals, hand and foot care, and relaxing beauty treatments.",
     price: "Ask for price",
-    image: "/images/service-spa-treatment.jpg",
-    alt: "Premium spa candles and treatment setup",
+    image: "/images/gallery-spa-stones.jpg",
+    alt: "Hot stones placed along the back during a spa treatment",
     icon: Wind,
   },
   {
@@ -100,8 +100,8 @@ export const homeServices: Service[] = [
     category: "Bridal",
     description: "Bridal hair, makeup, lashes and event-ready beauty for special occasions.",
     price: "From AED 1,500",
-    image: "/images/service-bridal-prep.jpg",
-    alt: "Bride receiving professional beauty preparation",
+    image: "/images/bridal-veil.jpg",
+    alt: "Bride with her veil being fixed in place",
     icon: Heart,
   },
 ];

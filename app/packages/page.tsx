@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
-import { WhatsAppButton } from "@/components/booking/WhatsAppButton";
-import { PackageCard } from "@/components/home/PackageCard";
+import { FinalCTA } from "@/components/home/FinalCTA";
+import { PackagesSection } from "@/components/home/PackagesSection";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StructuredData } from "@/components/seo/StructuredData";
-import { packages } from "@/data/packages";
-import { bookingMessages } from "@/lib/whatsapp";
 import { createPageMetadata, siteConfig } from "@/lib/metadata";
+import { packages } from "@/data/packages";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 
 const packageFaqs = [
@@ -54,56 +52,32 @@ export default function PackagesPage() {
         ]}
       />
       <PageHero
-        eyebrow="Packages"
-        title="Beauty packages built for busy UAE lifestyles"
-        description="Choose monthly beauty care, bridal event support or VIP home salon coordination. Final package inclusions are confirmed through WhatsApp."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Packages" },
-        ]}
-      >
-        <WhatsAppButton message={bookingMessages.assistant}>Chat Now</WhatsAppButton>
-      </PageHero>
-      <section className="section-y bg-brand-soft">
+        hour={6.4}
+        title="Packages for brides and regulars"
+        description="Monthly care, a full bridal morning, or VIP coordination. Prices are starting prices, and we confirm what's included with you."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Packages" }]}
+      />
+      <PackagesSection heading={false} />
+      <section className="section-y bg-powder">
         <div className="container">
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {packages.map((item) => (
-              <PackageCard key={item.id} item={item} />
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section-y bg-white">
-        <div className="container">
-          <SectionHeading
-            title="Package comparison"
-            description="Use this as a planning guide. The booking team will confirm exact inclusions, available experts and timing."
-          />
-          <div className="mt-8 overflow-x-auto rounded-card border border-brand-border bg-white shadow-soft">
-            <table className="min-w-[760px] w-full text-left text-sm">
-              <thead className="bg-brand-soft text-brand-text">
-                <tr>
-                  <th className="p-4">Package</th>
-                  <th className="p-4">Starting price</th>
-                  <th className="p-4">Best for</th>
-                  <th className="p-4">Priority booking</th>
-                  <th className="p-4">WhatsApp booking</th>
+          <SectionHeading title="Side by side" />
+          <div className="mt-8 overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left">
+              <thead>
+                <tr className="border-b-2 border-ink">
+                  <th className="py-4 pr-6">Package</th>
+                  <th className="py-4 pr-6">Good for</th>
+                  <th className="py-4">Starting price</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-brand-border">
+              <tbody>
                 {packages.map((item) => (
-                  <tr key={item.id}>
-                    <td className="p-4 font-bold text-brand-text">{item.name}</td>
-                    <td className="p-4 text-brand-muted">{item.price}</td>
-                    <td className="p-4 text-brand-muted">{item.description}</td>
-                    <td className="p-4">
-                      <Check className="text-brand-blue" size={19} aria-label="Included" />
-                    </td>
-                    <td className="p-4">
-                      <WhatsAppButton message={bookingMessages.package(item.name)} className="px-4 py-2">
-                        Choose
-                      </WhatsAppButton>
-                    </td>
+                  <tr key={item.id} className="border-b border-ink/15 align-baseline">
+                    <th scope="row" className="py-5 pr-6 font-display text-[1.6rem] font-[640] leading-tight">
+                      {item.name}
+                    </th>
+                    <td className="max-w-[42ch] py-5 pr-6 text-mute">{item.description}</td>
+                    <td className="whitespace-nowrap py-5 font-semibold">{item.price}</td>
                   </tr>
                 ))}
               </tbody>
@@ -111,12 +85,13 @@ export default function PackagesPage() {
           </div>
         </div>
       </section>
-      <section className="section-y bg-brand-soft" id="faq">
-        <div className="container grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading title="Package FAQ" description="Short answers before you book." />
+      <section className="section-y" id="faq">
+        <div className="container grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading title="Package questions" />
           <FAQAccordion items={packageFaqs} />
         </div>
       </section>
+      <FinalCTA />
     </main>
   );
 }

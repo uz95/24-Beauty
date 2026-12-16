@@ -3,16 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
 import { navigation } from "@/data/navigation";
-import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const transparentRoute = pathname === "/";
+  const overSky = pathname === "/" && !scrolled && !open;
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
@@ -22,122 +21,93 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
-
-  const headerSolid = scrolled || open || !transparentRoute;
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-[90] transition-all duration-300",
-        headerSolid
-          ? "border-b border-brand-border bg-white/94 shadow-sm backdrop-blur"
-          : "bg-transparent text-white",
+        "fixed inset-x-0 top-0 z-[90]",
+        overSky ? "text-[color:var(--on-sky)]" : "bg-white text-ink shadow-[0_1px_0_var(--line)]",
       )}
     >
-      <div className="container flex h-[var(--header-height)] items-center justify-between gap-4">
-        <Link href="/" className="group inline-flex flex-col leading-none" aria-label="HomeSalon24 home">
-          <span
-            className={cn(
-              "heading-serif text-2xl font-semibold tracking-wide",
-              headerSolid ? "text-brand-text" : "text-white",
-            )}
-          >
-            HOME<span className="text-brand-blue">SALON</span>24
-          </span>
-          <span
-            className={cn(
-              "mt-1 text-[9px] font-bold uppercase tracking-[0.45em]",
-              headerSolid ? "text-brand-muted" : "text-white/72",
-            )}
-          >
-            Home Service
-          </span>
+      <div className="container flex h-[var(--header-height)] items-center justify-between gap-6">
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          aria-label="HomeSalon24 home"
+          className="figures text-[1.7rem] leading-none tracking-[-0.02em]"
+        >
+          HomeSalon
+          <span className="ml-1 inline-block rounded-full bg-polish px-2 pb-[5px] pt-[3px] text-[1.3rem] leading-none text-white">24</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "relative pb-1 text-sm font-semibold transition after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-brand-blue after:transition-all hover:after:w-full",
-                headerSolid ? "text-brand-text hover:text-brand-blue" : "text-white/90 hover:text-white",
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
+          {navigation.map((item) => {
+            const current = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={current ? "page" : undefined}
+                className={cn(
+                  "bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_2px] bg-[0_100%] bg-no-repeat pb-1 font-medium transition-[background-size] duration-300 hover:bg-[length:100%_2px]",
+                  current && "bg-[length:100%_2px]",
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <a
-            href="tel:+971522031830"
-            className={cn(
-              "inline-flex min-h-11 items-center gap-2 rounded-pill px-4 text-sm font-bold shadow-sm transition",
-              headerSolid
-                ? "border border-brand-border bg-white text-brand-text hover:border-brand-blue hover:text-brand-blue"
-                : "bg-white text-brand-text hover:text-brand-blue",
-            )}
-          >
-            <Phone size={16} aria-hidden />
+        <div className="hidden items-center gap-6 md:flex">
+          <a href={`tel:+${WHATSAPP_NUMBER}`} className="whitespace-nowrap font-medium hover:underline hover:underline-offset-4">
             {WHATSAPP_DISPLAY}
           </a>
-          <Link
-            href="/book"
-            className="btn-shimmer inline-flex min-h-11 items-center rounded-pill bg-gradient-to-r from-brand-dark to-brand-blue px-5 text-sm font-bold text-white shadow-glow transition hover:-translate-y-0.5"
-          >
-            Book Now
+          <Link href="/book" className="btn btn-primary min-h-[46px] px-6">
+            Book now
           </Link>
         </div>
 
         <button
           type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className={cn(
-            "inline-flex h-11 w-11 items-center justify-center rounded-full md:hidden",
-            headerSolid ? "bg-brand-soft text-brand-text" : "bg-white/14 text-white backdrop-blur",
-          )}
+          className="-mr-3 min-h-11 px-3 font-semibold lg:hidden"
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? "Close" : "Menu"}
         </button>
       </div>
 
       {open ? (
-        <div className="fixed inset-x-0 top-[var(--header-height)] z-[80] h-[calc(100dvh-var(--header-height))] overflow-y-auto bg-white px-5 py-8 pb-[calc(32px+env(safe-area-inset-bottom))] shadow-[0_24px_70px_rgba(15,23,42,0.16)] md:hidden">
-          <nav className="mx-auto grid w-full max-w-md gap-3" aria-label="Mobile navigation">
-            {navigation.map((item) => (
+        <div className="menu-in fixed inset-x-0 top-[var(--header-height)] h-[calc(100dvh-var(--header-height))] overflow-y-auto bg-white pb-[calc(32px+env(safe-area-inset-bottom))] lg:hidden">
+          <nav className="container pt-4" aria-label="Mobile navigation">
+            {[...navigation, { label: "Contact", href: "/contact" }].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-2xl border border-brand-border px-4 py-4 text-lg font-semibold text-brand-text"
+                className="block border-b border-line py-4 font-display text-[2.1rem] font-[640] leading-tight tracking-[-0.018em]"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
-          <div className="mx-auto mt-8 grid w-full max-w-md gap-3">
-            <a
-              href="tel:+971522031830"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-pill border border-brand-border text-sm font-bold text-brand-text"
-            >
-              <Phone size={17} aria-hidden />
-              {WHATSAPP_DISPLAY}
-            </a>
-            <Link
-              href="/book"
-              onClick={() => setOpen(false)}
-              className="btn-shimmer inline-flex min-h-12 items-center justify-center rounded-pill bg-gradient-to-r from-brand-dark to-brand-blue text-sm font-bold text-white shadow-glow"
-            >
-              Book Now
+          <div className="container mt-8 grid gap-3 sm:grid-cols-2">
+            <Link href="/book" onClick={() => setOpen(false)} className="btn btn-primary">
+              Book now
             </Link>
+            <a href={`tel:+${WHATSAPP_NUMBER}`} className="btn btn-line">
+              Call {WHATSAPP_DISPLAY}
+            </a>
           </div>
         </div>
       ) : null}

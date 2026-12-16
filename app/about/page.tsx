@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CheckCircle2, Clock, Home, ShieldCheck, Sparkles, UserRoundCheck } from "lucide-react";
-import { WhatsAppButton } from "@/components/booking/WhatsAppButton";
+import { AreasSection } from "@/components/home/AreasSection";
+import { FinalCTA } from "@/components/home/FinalCTA";
 import { PageHero } from "@/components/ui/PageHero";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StructuredData } from "@/components/seo/StructuredData";
-import { emirates } from "@/data/locations";
-import { bookingMessages } from "@/lib/whatsapp";
 import { createPageMetadata, siteConfig } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/schema";
 
-const reasons = [
-  { title: "Available 24/7", icon: Clock },
-  { title: "Home, hotel, office and villa appointments", icon: Home },
-  { title: "Professional female experts", icon: UserRoundCheck },
-  { title: "Hygienic tools and salon-grade products", icon: ShieldCheck },
-  { title: "Hair, makeup, nails, lashes and more", icon: Sparkles },
-  { title: "UAE service coverage", icon: CheckCircle2 },
+const promises = [
+  { title: "Any hour", text: "Bookings run day and night, including before early flights and after late events." },
+  { title: "Your address", text: "We come to homes, hotels, offices and villas across the UAE." },
+  { title: "One booking", text: "Combine hair, makeup, nails and more in a single visit." },
+  { title: "Clean kit", text: "Tools are sanitised and products are salon grade." },
 ];
 
 export const metadata: Metadata = createPageMetadata({
@@ -36,68 +33,51 @@ export default function AboutPage() {
         ])}
       />
       <PageHero
-        eyebrow="About Us"
-        title="Redefining the UAE beauty experience at home"
-        description="HomeSalon24 brings premium, on-demand beauty services to your home, hotel, office or villa, with professional support available around the clock."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "About Us" },
-        ]}
-      >
-        <WhatsAppButton message={bookingMessages.general}>Book Now</WhatsAppButton>
-      </PageHero>
-      <section className="section-y bg-white">
-        <div className="container grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
-            <SectionHeading
-              title="Luxury, convenience and professional care"
-              description="At HomeSalon24, the concept is built around making salon-quality services easier to access across the UAE. The brand focuses on professional hair, makeup, nails, lashes, massage, facial and bridal appointments delivered with care and convenience."
-            />
-            <p className="mt-5 text-base leading-8 text-brand-muted">
-              The upcoming Beauty Map app is planned to make booking and expert matching easier. Until those app features are connected, WhatsApp remains the primary booking method.
-            </p>
-          </div>
-          <div className="relative min-h-[420px] overflow-hidden rounded-card shadow-card">
+        hour={18.6}
+        title="The salon that comes to you"
+        description="HomeSalon24 brings hair, makeup, nails, lashes, massage and facials to your door, at any hour."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
+      />
+      <section className="section-y">
+        <div className="container grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
+          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-photo bg-powder">
             <Image
               src="/images/hero-beauty-service.jpg"
-              alt="HomeSalon24 home salon concept with professional beauty service"
+              alt="Two stylists working on a client's hair and nails beside a window over Dubai at sunset"
               fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 55vw, 100vw"
               className="object-cover"
             />
+          </Reveal>
+          <div>
+            <SectionHeading title="No traffic, no waiting area" />
+            <p className="mt-5 max-w-[56ch] text-lg text-mute">
+              Good salon work shouldn&apos;t depend on opening hours or parking. So we built the
+              salon around your day: you pick the time and the place, and a professional arrives
+              with everything the service needs.
+            </p>
+            <p className="mt-4 max-w-[56ch] text-lg text-mute">
+              It suits a bride with a full house, a guest in a hotel room, and anyone who would
+              rather have their nails done on their own sofa.
+            </p>
           </div>
         </div>
       </section>
-      <section className="section-y bg-brand-soft" id="experts">
+      <section className="section-y bg-blush" id="experts">
         <div className="container">
-          <SectionHeading
-            eyebrow="Why customers choose HomeSalon24"
-            title="Built around privacy, flexibility and expert beauty support"
-            align="center"
-          />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {reasons.map(({ title, icon: Icon }) => (
-              <article key={title} className="rounded-card border border-brand-border bg-white p-6 shadow-soft">
-                <Icon className="text-brand-blue" size={26} aria-hidden />
-                <h2 className="mt-5 text-lg font-bold text-brand-text">{title}</h2>
-              </article>
+          <SectionHeading title="What you can count on" />
+          <dl className="mt-12 grid gap-x-16 gap-y-12 sm:grid-cols-2">
+            {promises.map((item) => (
+              <div key={item.title}>
+                <dt className="font-display text-[2.2rem] font-[640] leading-none tracking-[-0.018em]">{item.title}</dt>
+                <dd className="mt-3 max-w-[44ch] text-lg">{item.text}</dd>
+              </div>
             ))}
-          </div>
-          <div className="mt-10 rounded-card bg-white p-6 shadow-soft">
-            <h2 className="heading-serif text-3xl font-semibold text-brand-text">UAE service coverage</h2>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {emirates.map((emirate) => (
-                <span
-                  key={emirate}
-                  className="rounded-pill border border-brand-border px-4 py-2 text-sm font-bold text-brand-muted"
-                >
-                  {emirate}
-                </span>
-              ))}
-            </div>
-          </div>
+          </dl>
         </div>
       </section>
+      <AreasSection />
+      <FinalCTA />
     </main>
   );
 }

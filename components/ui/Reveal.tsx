@@ -1,25 +1,32 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { PropsWithChildren } from "react";
+import { useEffect, useRef, useState, type PropsWithChildren } from "react";
 
-type RevealProps = PropsWithChildren<{
-  className?: string;
-  delay?: number;
-}>;
+/** Opens a photograph like a blind when it comes into view. */
+export function Reveal({ children, className }: PropsWithChildren<{ className?: string; delay?: number }>) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
 
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const reducedMotion = useReducedMotion();
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setOn(true);
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.div
-      className={className}
-      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.55, ease: "easeOut", delay }}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={className}>
+      <div className="wipe h-full" data-on={on}>
+        {children}
+      </div>
+    </div>
   );
 }

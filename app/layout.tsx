@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Jost, Playfair_Display } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -9,16 +9,17 @@ import { StructuredData } from "@/components/seo/StructuredData";
 import { createPageMetadata } from "@/lib/metadata";
 import { localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/schema";
 
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const body = localFont({
+  src: "./fonts/hanken-grotesk.woff2",
+  weight: "100 900",
   variable: "--font-body",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-heading",
+const display = localFont({
+  src: "./fonts/ysabeau.woff2",
+  weight: "1 1000",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -28,14 +29,16 @@ export const metadata: Metadata = createPageMetadata({
     "Book premium home beauty services across the UAE by WhatsApp. Hair, makeup, nails, lashes, massage, facial, spa and bridal experts available 24/7 subject to availability.",
 });
 
+export const viewport: Viewport = { themeColor: "#0e1b4d" };
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-AE" className={`${jost.variable} ${playfair.variable}`}>
-      <body className="body-sans antialiased safe-mobile-bottom">
+    <html lang="en-AE" className={`${body.variable} ${display.variable}`}>
+      <body className="antialiased safe-mobile-bottom">
         <StructuredData data={[organizationSchema(), websiteSchema(), localBusinessSchema()]} />
         <Header />
         {children}

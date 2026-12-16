@@ -1,22 +1,18 @@
 import Link from "next/link";
-import { MapPin } from "lucide-react";
-import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp";
 
 export function LocationChips({ locations }: { locations: string[] }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <ul className="flex flex-wrap gap-2.5">
       {locations.map((location) => (
-        <Link
-          key={location}
-          href={createWhatsAppLink(bookingMessages.location(location))}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-pill border border-brand-border bg-white px-4 py-2 text-sm font-semibold text-brand-text shadow-sm transition hover:border-brand-blue hover:text-brand-blue"
-        >
-          <MapPin size={15} aria-hidden />
-          {location}
-        </Link>
+        <li key={location}>
+          <Link
+            href={`/book?area=${encodeURIComponent(location)}`}
+            className="inline-flex min-h-11 items-center rounded-full border-[1.5px] border-ink/25 px-5 font-medium transition-colors hover:border-ink hover:bg-ink hover:text-white"
+          >
+            {location}
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

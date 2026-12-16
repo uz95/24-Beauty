@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Send } from "lucide-react";
 import { homeServices } from "@/data/services";
 import { dubaiAreas, emirates } from "@/data/locations";
 import { createWhatsAppLink } from "@/lib/whatsapp";
@@ -47,7 +46,7 @@ export function ContactForm() {
       `Name: ${form.name}`,
       `Phone: ${form.phone}`,
       `Location: ${form.location}`,
-      `Selected service: ${form.service}`,
+      `Service: ${form.service}`,
       `Preferred date: ${form.date || "Flexible"}`,
       `Preferred time: ${form.time || "Flexible"}`,
       `Message: ${form.message || "No additional message."}`,
@@ -56,19 +55,19 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-card border border-brand-border bg-white p-5 shadow-card">
+    <form onSubmit={onSubmit} className="grid gap-5 rounded-panel bg-powder p-5 sm:p-9 ">
       <div className="grid gap-4 md:grid-cols-2">
         <Field label="Name" required value={form.name} onChange={(value) => update("name", value)} />
         <Field label="Phone" required value={form.phone} onChange={(value) => update("phone", value)} />
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <label className="grid gap-2 text-sm font-semibold text-brand-text">
+        <label className="grid gap-2 text-base font-semibold text-ink">
           Location
           <select
             required
             value={form.location}
             onChange={(event) => update("location", event.target.value)}
-            className="min-h-12 rounded-2xl border border-brand-border px-4 text-brand-muted outline-none focus:border-brand-blue"
+            className="field font-normal"
           >
             <option value="">Select area</option>
             {locationOptions.map((item) => (
@@ -78,13 +77,13 @@ export function ContactForm() {
             ))}
           </select>
         </label>
-        <label className="grid gap-2 text-sm font-semibold text-brand-text">
-          Selected service
+        <label className="grid gap-2 text-base font-semibold text-ink">
+          Service
           <select
             required
             value={form.service}
             onChange={(event) => update("service", event.target.value)}
-            className="min-h-12 rounded-2xl border border-brand-border px-4 text-brand-muted outline-none focus:border-brand-blue"
+            className="field font-normal"
           >
             <option value="">Select service</option>
             {homeServices.map((item) => (
@@ -99,23 +98,22 @@ export function ContactForm() {
         <Field label="Preferred date" type="date" value={form.date} onChange={(value) => update("date", value)} />
         <Field label="Preferred time" type="time" value={form.time} onChange={(value) => update("time", value)} />
       </div>
-      <label className="grid gap-2 text-sm font-semibold text-brand-text">
+      <label className="grid gap-2 text-base font-semibold text-ink">
         Message
         <textarea
           value={form.message}
           onChange={(event) => update("message", event.target.value)}
           rows={4}
-          className="rounded-2xl border border-brand-border px-4 py-3 text-brand-muted outline-none focus:border-brand-blue"
-          placeholder="Share any service notes, hotel room details or timing preferences."
+          className="field font-normal"
+          placeholder="Hotel and room number, hair length, anything we should know"
         />
       </label>
       {error ? <p className="text-sm font-semibold text-red-600">{error}</p> : null}
       <button
         type="submit"
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-pill bg-brand-blue px-6 text-sm font-bold text-white shadow-glow transition hover:bg-brand-dark"
+        className="btn btn-primary"
       >
         Send on WhatsApp
-        <Send size={17} aria-hidden />
       </button>
     </form>
   );
@@ -135,14 +133,14 @@ function Field({
   type?: string;
 }) {
   return (
-    <label className="grid gap-2 text-sm font-semibold text-brand-text">
+    <label className="grid gap-2 text-base font-semibold text-ink">
       {label}
       <input
         required={required}
         type={type}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="min-h-12 rounded-2xl border border-brand-border px-4 text-brand-muted outline-none focus:border-brand-blue"
+        className="field font-normal"
       />
     </label>
   );

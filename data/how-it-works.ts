@@ -1,47 +1,8 @@
-import {
-  CalendarCheck,
-  CreditCard,
-  MapPinned,
-  Route,
-  ShieldCheck,
-  Sparkles,
-  Star,
-} from "lucide-react";
-
 export const steps = [
-  {
-    title: "Book",
-    description: "Choose your service and time.",
-    icon: CalendarCheck,
-  },
-  {
-    title: "Matched",
-    description: "We match you with the best expert.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "On the Way",
-    description: "Your expert travels to your location.",
-    icon: Route,
-  },
-  {
-    title: "Live Tracking",
-    description: "Track your expert in real time. Coming soon.",
-    icon: MapPinned,
-  },
-  {
-    title: "Beauty Session",
-    description: "Enjoy your luxury beauty experience.",
-    icon: Sparkles,
-  },
-  {
-    title: "Secure Payment",
-    description: "Pay through an approved method confirmed by the booking team.",
-    icon: CreditCard,
-  },
-  {
-    title: "Review",
-    description: "Rate your experience and expert.",
-    icon: Star,
-  },
+  { title: "Choose", description: "Pick up to three services and see the total before you pay." },
+  { title: "Set the place", description: "Home, hotel, office or villa. Add a note about access or parking." },
+  { title: "Pay online", description: "Card, Apple Pay or Google Pay, through Ziina." },
+  { title: "Get your arrival time", description: "The team messages you on WhatsApp with the exact time." },
+  { title: "Open the door", description: "Your stylist sets up and gets to work." },
+  { title: "Tell us how it went", description: "Message us after the visit, good or bad." },
 ];

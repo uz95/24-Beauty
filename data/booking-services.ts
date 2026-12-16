@@ -66,13 +66,13 @@ export const bookingCategories: BookingCategory[] = [
   {
     id: "spa",
     name: "Spa",
-    image: "/images/service-spa-treatment.jpg",
+    image: "/images/gallery-spa-stones.jpg",
     description: "Spa rituals, hand & foot care",
   },
   {
     id: "bridal",
     name: "Bridal",
-    image: "/images/service-bridal-prep.jpg",
+    image: "/images/bridal-veil.jpg",
     description: "Bridal hair, makeup & event beauty",
   },
   {

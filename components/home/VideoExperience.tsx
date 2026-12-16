@@ -1,143 +1,189 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Clock3, Play, SprayCan, UserCheck, Volume2, VolumeX } from "lucide-react";
-import { Reveal } from "@/components/ui/Reveal";
+import { Play, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const features = [
-  {
-    icon: UserCheck,
-    title: "Licensed & vetted professionals",
-    text: "Every expert is verified, trained and background-checked.",
-  },
-  {
-    icon: SprayCan,
-    title: "Salon-grade sanitised kit",
-    text: "Fresh, sealed tools and premium products for every visit.",
-  },
-  {
-    icon: Clock3,
-    title: "Any hour, any emirate",
-    text: "Open all night — late bookings before flights, weddings and events are normal for us.",
-  },
+const FRAMES = 76;
+const src = (i: number) => `/images/story/${String(i).padStart(2, "0")}.webp`;
+
+// Frame where each chapter of the footage begins.
+const chapters = [
+  { at: 0, title: "Bare skin", text: "Before we start, in her hotel room." },
+  { at: 9, title: "Makeup", text: "Skin, eyes, brows and lips." },
+  { at: 22, title: "Waves", text: "Hair curled, brushed out and pinned half up." },
+  { at: 44, title: "Veil", text: "Placed and fixed by hand." },
+  { at: 64, title: "Ready", text: "In the same room where she started." },
 ];
 
+/** Scrolling moves one real bridal appointment from start to finish. */
 export function VideoExperience() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [started, setStarted] = useState(false);
-  const [muted, setMuted] = useState(true);
+  const track = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [chapter, setChapter] = useState(0);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          video.muted = true;
-          video.play().catch(() => {});
-        } else {
-          video.pause();
+    const node = track.current;
+    const view = canvas.current;
+    const context = view?.getContext("2d");
+    if (!node || !view || !context) return;
+
+    const images: HTMLImageElement[] = [];
+    let raf = 0;
+    let drawn = -1;
+
+    const draw = () => {
+      raf = 0;
+      const box = node.getBoundingClientRect();
+      const room = box.height - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -box.top / room));
+      if (bar.current) bar.current.style.transform = `scaleY(${p})`;
+      const want = Math.round(p * (FRAMES - 1));
+      let active = 0;
+      chapters.forEach((item, i) => {
+        if (want >= item.at) active = i;
+      });
+      setChapter(active);
+      // Use the nearest frame that has arrived.
+      for (let d = 0; d < FRAMES; d++) {
+        const hit = [want - d, want + d].find((i) => images[i]?.complete && images[i].naturalWidth);
+        if (hit === undefined) continue;
+        if (hit !== drawn) {
+          context.drawImage(images[hit], 0, 0, view.width, view.height);
+          drawn = hit;
+        }
+        break;
+      }
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+
+    const loader = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        loader.disconnect();
+        // Every fourth frame first, so a fast scroll already has a picture.
+        const order = Array.from({ length: FRAMES }, (_, i) => i).sort((a, b) => (a % 4 ? 1 : 0) - (b % 4 ? 1 : 0));
+        for (const i of order) {
+          const image = new window.Image();
+          image.onload = queue;
+          image.src = src(i);
+          images[i] = image;
         }
       },
-      { threshold: 0.35 },
+      { rootMargin: "1200px" },
     );
-    observer.observe(video);
-    return () => observer.disconnect();
+    loader.observe(node);
+
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    queue();
+    return () => {
+      loader.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
   }, []);
 
-  function startWithSound() {
-    const video = videoRef.current;
-    if (!video) return;
-    setStarted(true);
-    setMuted(false);
-    video.muted = false;
-    video.play().catch(() => {});
-  }
-
-  function toggleMute() {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setMuted(video.muted);
+  function jump(index: number) {
+    const node = track.current;
+    if (!node) return;
+    const top = node.getBoundingClientRect().top + window.scrollY;
+    const room = node.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (room * (chapters[index].at + 1)) / (FRAMES - 1), behavior: "smooth" });
   }
 
   return (
-    <section id="experience" className="navy-gradient-deep relative overflow-hidden text-white">
-      <div className="orb h-[420px] w-[420px] bg-brand-blue opacity-35" style={{ top: "-120px", left: "-80px" }} aria-hidden />
-      <div className="container section-y relative grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
-        <Reveal>
-          <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-[#9DB8FF]">
-            <span className="inline-block h-px w-9 bg-brand-gold" aria-hidden />
-            See It For Yourself
-          </p>
-          <h2 className="heading-serif mt-4 text-4xl font-semibold leading-tight md:text-5xl">
-            The full salon experience —{" "}
-            <em className="italic text-[#9DB8FF]">without leaving home.</em>
-          </h2>
-          <p className="mt-5 max-w-md text-sm font-light leading-7 text-white/75">
-            This is what an appointment actually looks like. Your stylist arrives with everything
-            needed, sets up in minutes, and you get salon results without stepping outside.
-          </p>
-          <div className="mt-7 grid gap-4">
-            {features.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10">
-                  <Icon size={18} aria-hidden />
-                </span>
-                <span>
-                  <b className="block text-sm font-bold">{title}</b>
-                  <span className="text-xs font-light leading-5 text-white/60">{text}</span>
-                </span>
-              </div>
-            ))}
+    <section ref={track} id="experience" className="relative h-[380vh] bg-blush">
+      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pb-[76px] pt-[var(--header-height)] md:pb-0">
+        <div className="container grid h-full content-center items-center gap-4 md:grid-cols-[1fr_auto] md:gap-12 lg:gap-24">
+          <div>
+            <h2 className="text-[clamp(1.9rem,4.6vw,4rem)]">One bride, one hotel room, one appointment</h2>
+            <div className="mt-4 flex gap-6 md:mt-10">
+              <span className="relative hidden w-[3px] overflow-hidden rounded-full bg-ink/15 md:block" aria-hidden>
+                <span ref={bar} className="absolute inset-0 origin-top bg-polish" />
+              </span>
+              <ol className="grid flex-1 md:gap-3">
+                {chapters.map((item, index) => {
+                  const on = index === chapter;
+                  return (
+                    <li key={item.title} className={cn("max-md:col-start-1 max-md:row-start-1", !on && "max-md:invisible")}>
+                      <button type="button" onClick={() => jump(index)} className="text-left" aria-current={on ? "step" : undefined}>
+                        <span
+                          className={cn(
+                            "block font-display text-[1.6rem] leading-tight tracking-[-0.015em] transition-[font-weight,opacity] duration-300 md:text-[2rem]",
+                            on ? "font-[760] text-polish" : "font-[380] opacity-70",
+                          )}
+                        >
+                          {item.title}
+                        </span>
+                      </button>
+                      <div className="fold max-md:!grid-rows-[1fr]" data-open={on}>
+                        <p className="text-base md:text-lg">{item.text}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
           </div>
-          <Link
-            href="/book"
-            className="btn-shimmer mt-8 inline-flex min-h-12 items-center justify-center rounded-pill bg-gradient-to-r from-brand-dark to-brand-blue px-8 text-sm font-bold text-white shadow-glow transition hover:-translate-y-0.5"
-          >
-            Book your experience
-          </Link>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <div className="anim-floaty relative mx-auto w-[290px] rounded-[38px] bg-gradient-to-br from-[#2A3555] to-[#0B1230] p-2.5 shadow-[0_40px_90px_rgba(0,0,0,0.5)] ring-1 ring-white/15">
-            <span className="absolute left-1/2 top-2.5 z-10 h-5 w-28 -translate-x-1/2 rounded-b-2xl bg-[#0B1230]" aria-hidden />
-            <video
-              ref={videoRef}
-              src="/videos/24beauty-experience.mp4"
-              playsInline
-              muted
-              loop
-              preload="metadata"
-              className="aspect-[9/16] w-full rounded-[30px] bg-black object-cover"
+
+          <div className="relative mx-auto aspect-[9/16] h-[min(54svh,560px)] overflow-hidden rounded-panel bg-ink/10 md:h-[min(80svh,760px)]">
+            <canvas
+              ref={canvas}
+              width={540}
+              height={960}
+              role="img"
+              aria-label="A bride's hair, makeup and veil being finished in her hotel room"
+              className="h-full w-full"
             />
-            {!started ? (
-              <button
-                type="button"
-                onClick={startWithSound}
-                aria-label="Play with sound"
-                className="absolute inset-0 z-10 flex items-center justify-center"
-              >
-                <span className="pulse-ring relative flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-brand-blue shadow-2xl">
-                  <Play size={22} aria-hidden />
-                </span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={muted ? "Unmute video" : "Mute video"}
-                className="absolute bottom-5 right-5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-brand-navy/75 text-white backdrop-blur"
-              >
-                {muted ? <VolumeX size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                setPlaying(true);
+                dialog.current?.showModal();
+              }}
+              className="btn btn-light absolute bottom-4 left-1/2 min-h-[46px] -translate-x-1/2 whitespace-nowrap px-5 text-[0.95rem]"
+            >
+              <Play size={16} fill="currentColor" aria-hidden />
+              Watch with sound
+            </button>
           </div>
-          <p className="mt-4 text-center text-xs text-white/55">
-            Filmed at a real HomeSalon24 home appointment.
-          </p>
-        </Reveal>
+        </div>
       </div>
+
+      <dialog
+        ref={dialog}
+        onClose={() => setPlaying(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+        aria-label="Bridal appointment video"
+        className="m-auto max-h-[92svh] overflow-visible rounded-panel bg-transparent p-0 backdrop:bg-ink/85"
+      >
+        {playing ? (
+          <video
+            src="/videos/24beauty-experience.mp4"
+            controls
+            autoPlay
+            playsInline
+            className="max-h-[92svh] rounded-panel bg-ink"
+          />
+        ) : null}
+        <button
+          type="button"
+          onClick={() => dialog.current?.close()}
+          aria-label="Close video"
+          className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-white text-ink"
+        >
+          <X size={20} aria-hidden />
+        </button>
+      </dialog>
     </section>
   );
 }

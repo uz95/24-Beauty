@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import type { FaqItem } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
@@ -9,29 +9,29 @@ export function FAQAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <div className="divide-y divide-brand-border overflow-hidden rounded-card border border-brand-border bg-white shadow-soft">
+    <div className="border-t border-line">
       {items.map((item, index) => {
         const open = openIndex === index;
         return (
-          <div key={item.question}>
+          <div key={item.question} className="border-b border-line">
             <button
               type="button"
-              className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left"
+              className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-polish"
               aria-expanded={open}
               onClick={() => setOpenIndex(open ? -1 : index)}
             >
-              <span className="font-semibold text-brand-text">{item.question}</span>
-              <ChevronDown
+              <span className="text-lg font-semibold leading-snug">{item.question}</span>
+              <Plus
                 aria-hidden
-                className={cn("shrink-0 text-brand-blue transition-transform", open && "rotate-180")}
-                size={20}
+                className={cn("shrink-0 text-polish transition-transform duration-300", open && "rotate-45")}
+                size={24}
               />
             </button>
-            {open ? (
-              <div className="px-5 pb-5 text-sm leading-7 text-brand-muted md:text-base">
-                {item.answer}
+            <div className="fold" data-open={open}>
+              <div>
+                <p className="max-w-[62ch] pb-6 text-mute">{item.answer}</p>
               </div>
-            ) : null}
+            </div>
           </div>
         );
       })}

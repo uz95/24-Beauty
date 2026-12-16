@@ -1,45 +1,32 @@
-import Image from "next/image";
+import { Skyline, Stars } from "@/components/sky/Skyline";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { cn } from "@/lib/utils";
+import { skyVars } from "@/lib/day";
 
 type PageHeroProps = {
-  eyebrow?: string;
   title: string;
   description: string;
-  image?: string;
+  /** Hour of the day (0 to 24) that colours this page's sky. */
+  hour?: number;
   breadcrumbs?: Array<{ label: string; href?: string }>;
   children?: React.ReactNode;
-  compact?: boolean;
 };
 
-export function PageHero({
-  eyebrow,
-  title,
-  description,
-  image = "/images/hero-beauty-service.jpg",
-  breadcrumbs,
-  children,
-  compact = false,
-}: PageHeroProps) {
+/** Each page opens under its own hour of the same sky. */
+export function PageHero({ title, description, hour = 9, breadcrumbs, children }: PageHeroProps) {
   return (
-    <section className={cn("relative overflow-hidden bg-brand-soft pt-28", compact ? "pb-16" : "pb-24")}>
-      <div className="absolute inset-0 opacity-70">
-        <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/88 to-white/35" />
-      </div>
-      <div className="container relative">
+    <section
+      className="sky relative isolate overflow-hidden pt-[calc(var(--header-height)+36px)]"
+      style={skyVars(hour * 60) as React.CSSProperties}
+    >
+      <Stars />
+      <div className="orb -z-10" aria-hidden />
+      <div className="container">
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
-        {eyebrow ? (
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-brand-blue">
-            {eyebrow}
-          </p>
-        ) : null}
-        <h1 className="heading-serif max-w-4xl text-balance text-5xl font-semibold leading-tight text-brand-text md:text-6xl">
-          {title}
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-8 text-brand-muted">{description}</p>
+        <h1 className="max-w-[17ch] text-[clamp(2.6rem,6.4vw,5.6rem)]">{title}</h1>
+        <p className="mt-5 max-w-[54ch] text-lg md:text-xl">{description}</p>
         {children ? <div className="mt-8">{children}</div> : null}
       </div>
+      <Skyline className="-mb-px mt-6 h-[clamp(96px,13vw,180px)]" />
     </section>
   );
 }

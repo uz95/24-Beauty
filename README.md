@@ -1,6 +1,6 @@
-# 24Beauty Premium Home Beauty Website
+# HomeSalon24 website
 
-Production-ready Next.js App Router website for 24Beauty, a 24/7 home salon and beauty services brand across the UAE.
+Next.js App Router website for HomeSalon24, a 24/7 home salon and beauty services brand across the UAE.
 
 ## Installation
 
@@ -27,6 +27,17 @@ npm run build
 4. Run `npm run build` as the production build command.
 5. Update `siteConfig.url` in `lib/metadata.ts` if the production domain is not `https://www.24beauty.ae`.
 
+## Design
+
+The home page is built around the hour of the day in Dubai.
+
+- `lib/day.ts` holds the sky colours, the sun and moon path, and the five "looks" (photo, line, price, service) shown at each time of day. Edit `moments` to change them.
+- `components/sky/Skyline.tsx` draws the city. Windows light up as it gets dark.
+- `components/home/VideoExperience.tsx` plays the bridal footage as you scroll, from the frames in `public/images/story`.
+- Colours are the variables at the top of `app/globals.css`. Fonts are Ysabeau and Hanken Grotesk, stored in `app/fonts`.
+- Reviews appear on the home page as soon as an entry in `data/testimonials.ts` has `approved: true`.
+- All animation stops for visitors who ask their device for reduced motion.
+
 ## Content Sources
 
 Content was audited from:
@@ -50,7 +61,7 @@ Approved source-site images were downloaded into `public/images` and renamed by 
 
 Before publishing, confirm the business has permission to reuse each local image. Replace any unapproved image with approved photography using the same file path or update the image paths in `data/services.ts` and the relevant components.
 
-Video is intentionally a placeholder. Add the approved file at:
+The bridal appointment video is at:
 
 ```text
 public/videos/24beauty-experience.mp4

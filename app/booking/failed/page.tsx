@@ -6,29 +6,29 @@ import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Payment Not Completed | HomeSalon24 UAE",
-  description: "Your HomeSalon24 booking deposit could not be processed.",
+  description: "Your HomeSalon24 booking payment could not be processed.",
   path: "/booking/failed",
 });
 
 export default function BookingFailedPage() {
   return (
-    <main className="bg-brand-soft pb-24 pt-[calc(var(--header-height)+56px)]">
+    <main className="min-h-[90vh] bg-powder pb-24 pt-[calc(var(--header-height)+56px)]">
       <div className="container">
-        <div className="mx-auto max-w-xl rounded-card border border-brand-border bg-white p-8 text-center shadow-card sm:p-10">
+        <div className="mx-auto max-w-xl rounded-panel bg-white p-8 text-center sm:p-10">
           <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-red-50 text-red-500">
             <XCircle size={40} aria-hidden />
           </span>
-          <h1 className="heading-serif mt-5 text-3xl font-semibold text-brand-text">
+          <h1 className="mt-5 text-[2.6rem]">
             Payment didn&apos;t go through
           </h1>
-          <p className="mt-3 text-sm leading-6 text-brand-muted">
-            Don&apos;t worry — nothing was charged and your details weren&apos;t lost. You can try
+          <p className="mt-3 text-lg text-mute">
+            Nothing was charged. You can try
             again, or book directly on WhatsApp and our team will help.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/book"
-              className="btn-shimmer inline-flex min-h-12 items-center justify-center rounded-pill bg-gradient-to-r from-brand-dark to-brand-blue px-7 text-sm font-bold text-white shadow-glow"
+              className="btn btn-primary"
             >
               Try again
             </Link>
@@ -36,7 +36,7 @@ export default function BookingFailedPage() {
               href={createWhatsAppLink(bookingMessages.general)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-pill border border-brand-border px-7 text-sm font-bold text-brand-text transition hover:border-brand-blue hover:text-brand-blue"
+              className="btn btn-line"
             >
               <MessageCircle size={16} aria-hidden />
               Book via WhatsApp

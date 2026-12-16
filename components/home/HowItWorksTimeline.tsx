@@ -1,86 +1,85 @@
-import { CalendarCheck, CreditCard, HomeIcon } from "lucide-react";
+"use client";
+
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { steps as detailedSteps } from "@/data/how-it-works";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const steps = [
   {
-    icon: CalendarCheck,
-    title: "Tell us what and when",
-    text: "Choose your treatment, your area and a time that works. Late night before an event? That's fine, we work around the clock.",
+    title: "Choose",
+    text: "Pick your services and see the total before you pay. Any hour, any day.",
   },
   {
-    icon: CreditCard,
-    title: "Lock in your slot",
-    text: "A small AED 100 deposit reserves your appointment. It comes straight off your final bill, and cancelling up to 4 hours before costs nothing.",
-    badges: ["VISA", "Mastercard", " Pay", "Ziina"],
+    title: "Pay online",
+    text: "Card, Apple Pay or Google Pay, through Ziina. Cancel free up to 4 hours before.",
   },
   {
-    icon: HomeIcon,
-    title: "We handle the rest",
-    text: "Your stylist arrives with a fresh, sanitised kit and salon products. You don't need to prepare a thing.",
+    title: "Open the door",
+    text: "Your stylist arrives with a clean kit and salon products. You don't prepare a thing.",
   },
 ];
 
+// A road across the page. The car follows it as you scroll.
+const road = "M0 92 C130 92 150 30 290 30 S470 120 620 120 S820 24 960 44 S1130 78 1240 78";
+
 export function HowItWorksTimeline({ expanded = false }: { expanded?: boolean }) {
-  if (expanded) {
-    return (
-      <section className="section-y bg-white">
-        <div className="container">
-          <SectionHeading eyebrow="How It Works" title="Every step of your appointment" align="center" />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {detailedSteps.map(({ icon: Icon, title, description }, index) => (
-              <Reveal key={title} delay={index * 0.05}>
-                <div className="h-full rounded-card border border-brand-border bg-white p-6 text-center shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-card">
-                  <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D6E2FF] bg-brand-soft text-brand-blue">
-                    <Icon size={20} aria-hidden />
-                  </span>
-                  <p className="heading-serif mt-3 text-lg font-semibold text-brand-text">
-                    <span className="mr-1.5 text-brand-gold">{index + 1}.</span>
-                    {title}
-                  </p>
-                  <p className="mt-2 text-sm font-light leading-6 text-brand-muted">{description}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "end 0.6"] });
+  const eased = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const progress = reduced ? 1 : eased;
+  const distance = useTransform(eased, (v) => `${(reduced ? 1 : v) * 100}%`);
+  const list = expanded ? detailedSteps : steps;
 
   return (
-    <section className="section-y bg-white">
-      <div className="container">
-        <SectionHeading eyebrow="How It Works" title="Booking takes about a minute" align="center" />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {steps.map(({ icon: Icon, title, text, badges }, index) => (
-            <Reveal key={title} delay={index * 0.08}>
-              <div className="h-full rounded-card border border-brand-border bg-white p-8 text-center shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-card">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#D6E2FF] bg-brand-soft text-brand-blue">
-                  <Icon size={22} aria-hidden />
-                </span>
-                <p className="heading-serif mt-4 text-xl font-semibold text-brand-text">
-                  <span className="mr-2 text-brand-gold">{index + 1}.</span>
-                  {title}
-                </p>
-                <p className="mt-2.5 text-sm font-light leading-6 text-brand-muted">{text}</p>
-                {badges ? (
-                  <div className="mt-4 flex flex-wrap justify-center gap-2">
-                    {badges.map((badge) => (
-                      <span
-                        key={badge}
-                        className="rounded-md border border-brand-border bg-brand-soft px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#44507A]"
-                      >
-                        {badge}
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            </Reveal>
-          ))}
+    <section className="section-y overflow-hidden bg-powder">
+      <div className="container" ref={ref}>
+        <h2 className="h-section max-w-[16ch]">
+          {expanded ? "From booking to goodbye" : "Booked in a minute, then we drive to you"}
+        </h2>
+
+        <div className="relative mt-10 hidden md:block" aria-hidden>
+          <svg viewBox="0 0 1240 150" className="block w-full overflow-visible">
+            <path d={road} fill="none" stroke="var(--blush)" strokeWidth="14" strokeLinecap="round" />
+            <motion.path
+              d={road}
+              fill="none"
+              stroke="var(--polish)"
+              strokeWidth="4"
+              strokeLinecap="round"
+              style={{ pathLength: progress }}
+            />
+            <motion.g style={{ offsetPath: `path("${road}")`, offsetDistance: distance, offsetRotate: "auto" }}>
+              <g transform="translate(-30 -34)">
+                <path
+                  d="M4 26v-8q0-4 4-5l7-1 7-9q2-2 5-2h14q3 0 5 3l6 9 5 2q3 1 3 5v6q0 3-3 3H7q-3 0-3-3z"
+                  fill="var(--ink)"
+                />
+                <path d="M19 12l5-7q1-1 3-1h5v8zM35 4h6q2 0 3 2l4 6H35z" fill="#fff" />
+                <circle cx="17" cy="29" r="6" fill="var(--ink)" stroke="#fff" strokeWidth="2.5" />
+                <circle cx="47" cy="29" r="6" fill="var(--ink)" stroke="#fff" strokeWidth="2.5" />
+              </g>
+            </motion.g>
+          </svg>
         </div>
+
+        <ol
+          className={
+            expanded
+              ? "mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+              : "mt-10 grid gap-10 md:mt-6 md:grid-cols-3 md:gap-12"
+          }
+        >
+          {list.map((step, index) => (
+            <li key={step.title}>
+              <h3 className="text-[2rem]">
+                <span className="figures mr-3 text-polish">{index + 1}</span>
+                {step.title}
+              </h3>
+              <p className="mt-3 max-w-[36ch] text-mute">{"text" in step ? step.text : step.description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

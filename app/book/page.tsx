@@ -12,18 +12,12 @@ export const metadata: Metadata = createPageMetadata({
 
 export default function BookPage() {
   return (
-    <main className="bg-brand-soft pb-20 pt-[calc(var(--header-height)+40px)]">
+    <main className="min-h-[90vh] bg-powder pb-20 pt-[calc(var(--header-height)+40px)]">
       <div className="container">
-        <div className="mx-auto mb-8 max-w-3xl text-center">
-          <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-brand-blue">
-            Book Online
-          </p>
-          <h1 className="heading-serif mt-2 text-4xl font-semibold text-brand-text">
-            Reserve your appointment
-          </h1>
-          <p className="mt-2 text-sm text-brand-muted">
-            Choose your services, pick your time, and pay securely online — your appointment is
-            confirmed instantly.
+        <div className="mx-auto mb-10 max-w-3xl">
+          <h1 className="text-[clamp(2.4rem,5.4vw,4.2rem)]">Book your visit</h1>
+          <p className="mt-3 text-lg text-mute">
+            Choose your services and time, then pay online to confirm.
           </p>
         </div>
         <Suspense fallback={null}>
