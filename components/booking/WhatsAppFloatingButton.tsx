@@ -1,29 +1,37 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp";
 
 export function WhatsAppFloatingButton() {
-  const [past, setPast] = useState(false);
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const update = () => setPast(window.scrollY > window.innerHeight * 0.7);
+    const update = () => setScrolled(window.scrollY > 120);
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+
+  // At the top of the home page it sits above the hour slider.
+  const lifted = pathname === "/" && !scrolled;
+
+  // The booking page has its own send button.
+  if (pathname === "/book") return null;
 
   return (
     <a
       href={createWhatsAppLink(bookingMessages.general)}
       target="_blank"
       rel="noreferrer"
-      aria-label="Message us on WhatsApp"
-      data-past={past}
-      className="fixed bottom-6 right-6 z-50 hidden h-14 w-14 scale-0 place-items-center rounded-full bg-[#128C4B] text-white transition-transform duration-300 focus-visible:scale-100 data-[past=true]:scale-100 md:grid"
+      data-lifted={lifted}
+      className="btn btn-whatsapp fixed bottom-6 right-6 z-50 shadow-[0_6px_24px_rgba(14,27,77,0.28)] data-[lifted=true]:-translate-y-[126px] max-md:hidden"
     >
-      <MessageCircle size={26} aria-hidden />
+      <MessageCircle size={22} aria-hidden />
+      WhatsApp
     </a>
   );
 }

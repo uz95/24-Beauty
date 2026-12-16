@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Lock, MessageCircle, Minus, Plus, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, MessageCircle, Minus, Plus, Users } from "lucide-react";
 import {
   MAX_PERSONS,
   MAX_SERVICES_PER_BOOKING,
@@ -20,7 +20,7 @@ import { bookingTimes } from "@/lib/day";
 import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
-const stepLabels = ["Category", "Services", "Details", "Pay"];
+const stepLabels = ["Category", "Services", "Details", "Send"];
 
 export function BookingFlow() {
   const searchParams = useSearchParams();
@@ -29,7 +29,6 @@ export function BookingFlow() {
     searchParams.get("category") ??
     searchParams.get("package") ??
     "";
-  const cancelled = searchParams.get("cancelled") === "1";
 
   const [initial] = useState(() => {
     const query = preselected.trim().toLowerCase();
@@ -77,8 +76,6 @@ export function BookingFlow() {
   });
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
-  const [paying, setPaying] = useState(false);
-  const [notConfigured, setNotConfigured] = useState(false);
 
   // Each step starts at its top, not where the last one was scrolled to.
   const top = useRef<HTMLDivElement>(null);
@@ -139,60 +136,21 @@ export function BookingFlow() {
     setStep(4);
   }
 
-  async function payNow() {
-    setPaying(true);
-    setError("");
-    try {
-      const response = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          serviceIds: selectedIds,
-          persons,
-          area,
-          locationType,
-          date,
-          time,
-          name,
-          phone,
-          notes,
-        }),
-      });
-      const data = (await response.json()) as { redirect_url?: string; error?: string };
-      if (response.status === 503) {
-        setNotConfigured(true);
-        return;
-      }
-      if (!response.ok || !data.redirect_url) {
-        setError("Payment could not be started. Please try again or book via WhatsApp.");
-        return;
-      }
-      window.location.assign(data.redirect_url);
-    } catch {
-      setError("Payment could not be started. Please try again or book via WhatsApp.");
-    } finally {
-      setPaying(false);
-    }
-  }
-
-  const whatsAppFallback = createWhatsAppLink(
-    bookingMessages.fullBooking(
-      selectedServices.map((item) => item.name),
+  const whatsAppBooking = createWhatsAppLink(
+    bookingMessages.fullBooking({
+      services: selectedServices.map((item) => `${item.name} (${formatServicePrice(item)})`),
       persons,
-      area,
-      [date, time].filter(Boolean).join(" "),
-      total > 0 ? formatAed(total) : undefined,
-    ),
+      location: `${area} (${locationType})`,
+      dateTime: [date, time].filter(Boolean).join(", "),
+      total: total > 0 ? `${hasFromPrice ? "from " : ""}${formatAed(total)}` : "",
+      name: name.trim(),
+      phone: phone.trim(),
+      notes: notes.trim(),
+    }),
   );
 
   return (
     <div ref={top} className="mx-auto max-w-3xl">
-      {cancelled ? (
-        <p className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-base text-amber-800">
-          Payment was cancelled, so your booking is not confirmed yet. You can try again below.
-        </p>
-      ) : null}
-
       <ol className="mb-8 flex items-center justify-center gap-0" aria-label="Booking progress">
         {stepLabels.map((label, index) => {
           const stepNumber = index + 1;
@@ -491,9 +449,9 @@ export function BookingFlow() {
 
       {step === 4 ? (
         <section className="step-in rounded-panel bg-white p-5 sm:p-10">
-          <h2 className="text-[2.2rem] text-ink">Review &amp; pay</h2>
+          <h2 className="text-[2.2rem] text-ink">Check and send</h2>
           <p className="mt-1 text-base text-mute">
-            Your appointment is confirmed as soon as your payment is complete.
+            WhatsApp opens with everything below already written. Press send, and the team replies to confirm your time.
           </p>
           <dl className="mt-6 rounded-2xl border border-line bg-powder px-6 py-4">
             {selectedServices.map((item) => (
@@ -506,14 +464,15 @@ export function BookingFlow() {
             <ReviewRow label="Persons" value={`× ${persons}`} />
             <ReviewRow label="Location" value={`${area} (${locationType})`} />
             <ReviewRow label="Date & time" value={[date, time].filter(Boolean).join(", ") || "—"} />
-            <ReviewRow label="Booked by" value={`${name}, ${phone}`} last />
+            <ReviewRow label="Booked by" value={`${name}, ${phone}`} last={!notes.trim()} />
+            {notes.trim() ? <ReviewRow label="Notes" value={notes.trim()} last /> : null}
           </dl>
           <div className="mt-5 flex flex-col gap-3 rounded-2xl sm:flex-row sm:items-center sm:gap-6 bg-blush px-6 py-5">
             <span className="figures whitespace-nowrap text-4xl text-ink">
               {formatAed(total)}
             </span>
             <p className="text-[0.95rem] leading-snug text-ink">
-              <b>Total to pay now. Your booking is then paid and confirmed.</b>
+              <b>Estimated total. Nothing is charged here.</b>
               <br />
               {hasFromPrice
                 ? "Some services have starting prices. Any difference for extra length or add-ons is confirmed by our team before your appointment. "
@@ -523,40 +482,13 @@ export function BookingFlow() {
             </p>
           </div>
 
-          {notConfigured ? (
-            <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-base text-amber-800">
-              Online payment isn&apos;t live yet. Please confirm this booking on WhatsApp instead
-              and our team will send you a secure payment link.
-            </div>
-          ) : null}
-          {error ? <p className="mt-4 text-base font-semibold text-red-600">{error}</p> : null}
-
-          <div className="mt-7 flex flex-col justify-between gap-3 sm:flex-row">
+          <div className="mt-7 flex flex-col-reverse justify-between gap-3 sm:flex-row">
             <BackButton onClick={() => setStep(3)} />
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a
-                href={whatsAppFallback}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-line"
-              >
-                <MessageCircle size={16} aria-hidden />
-                Book via WhatsApp
-              </a>
-              <button
-                type="button"
-                onClick={payNow}
-                disabled={paying || notConfigured}
-                className="btn btn-primary"
-              >
-                <Lock size={15} aria-hidden />
-                {paying ? "Starting secure payment…" : `Pay ${formatAed(total)}`}
-              </button>
-            </div>
+            <a href={whatsAppBooking} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
+              <MessageCircle size={20} aria-hidden />
+              Send booking on WhatsApp
+            </a>
           </div>
-          <p className="mt-4 text-center text-[0.95rem] text-mute">
-            You&apos;ll pay on Ziina&apos;s secure page by card, Apple Pay or Google Pay.
-          </p>
         </section>
       ) : null}
     </div>

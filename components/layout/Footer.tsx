@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
 import { footerLinks } from "@/data/navigation";
 import { bookingMessages, createWhatsAppLink, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
@@ -20,9 +21,10 @@ export function Footer() {
             href={createWhatsAppLink(bookingMessages.general)}
             target="_blank"
             rel="noreferrer"
-            className="link mt-5 inline-block hover:!text-brass"
+            className="btn btn-whatsapp mt-6"
           >
-            Message us on WhatsApp
+            <MessageCircle size={20} aria-hidden />
+            Book on WhatsApp
           </a>
         </div>
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
@@ -33,7 +35,6 @@ export function Footer() {
       </div>
       <div className="container flex flex-col gap-2 border-t border-white/20 py-6 text-[0.95rem] text-white/75 md:flex-row md:justify-between">
         <span>© 2026 HomeSalon24</span>
-        <span>Visa, Mastercard, Apple Pay and Google Pay through Ziina</span>
       </div>
     </footer>
   );
